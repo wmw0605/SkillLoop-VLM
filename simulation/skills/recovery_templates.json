@@ -1,0 +1,79 @@
+[
+  {
+    "id": "recover_unreachable_target",
+    "version": "1.0",
+    "name": "目标不可达恢复",
+    "failure_type": "target_unreachable",
+    "description": "当目标位姿、接近路径或目标点超出机械臂可达空间时，重新感知并选择安全的接近位姿。",
+    "applicable_skills": ["pick", "place", "push", "press", "pull", "rotate"],
+    "trigger_signals": ["IK求解失败", "末端位置误差持续超限", "规划路径与环境碰撞", "目标坐标越出工作区"],
+    "recovery_steps": [
+      {"order": 1, "operation": "return_to_safe_pose", "description": "撤回到安全高度并保持或释放当前夹持状态。"},
+      {"order": 2, "operation": "reobserve_target", "description": "重新采集图像和目标三维位置。"},
+      {"order": 3, "operation": "adjust_approach_pose", "description": "修正接近方向、高度或目标点，确保位于可达空间。"},
+      {"order": 4, "operation": "retry_skill", "description": "使用修正参数重试原技能一次。"}
+    ],
+    "verification": ["修正后的目标位于工作区", "末端能到达预接近位姿", "重试后状态满足原技能成功条件"],
+    "abort_conditions": ["重新感知后目标仍不可达", "没有无碰撞接近路径"],
+    "max_retries": 1,
+    "automatic_execution": false
+  },
+  {
+    "id": "recover_grasp_failure",
+    "version": "1.0",
+    "name": "抓取失败恢复",
+    "failure_type": "grasp_failed",
+    "description": "当夹爪闭合后目标没有被稳定夹持时，释放夹爪、重新定位并修正抓取位姿。",
+    "applicable_skills": ["pick", "pull", "rotate"],
+    "trigger_signals": ["目标未随夹爪移动", "夹爪闭合但未检测到目标", "目标在抬升或拖动时滑落"],
+    "recovery_steps": [
+      {"order": 1, "operation": "open_gripper", "description": "停止当前动作并完全张开夹爪。"},
+      {"order": 2, "operation": "return_to_safe_pose", "description": "末端上移到目标上方安全位置。"},
+      {"order": 3, "operation": "reobserve_target", "description": "重新估计目标中心、朝向和抓取高度。"},
+      {"order": 4, "operation": "adjust_grasp_pose", "description": "修正抓取中心或grasp_z_offset。"},
+      {"order": 5, "operation": "retry_skill", "description": "使用新抓取位姿重试原技能一次。"}
+    ],
+    "verification": ["目标与夹爪同步运动", "目标在短暂保持期内未滑落", "后续动作的夹持前置条件成立"],
+    "abort_conditions": ["目标已离开工作区", "目标不可稳定夹持", "重试后仍未建立夹持"],
+    "max_retries": 1,
+    "automatic_execution": false
+  },
+  {
+    "id": "recover_no_expected_state_change",
+    "version": "1.0",
+    "name": "状态未按预期变化恢复",
+    "failure_type": "no_expected_state_change",
+    "description": "当技能完成运动但物体位置、朝向或机构状态没有达到预期时，根据新观测修正动作参数。",
+    "applicable_skills": ["place", "push", "press", "pull", "rotate"],
+    "trigger_signals": ["目标位移低于阈值", "旋转角度低于阈值", "按钮未触发", "放置误差超限"],
+    "recovery_steps": [
+      {"order": 1, "operation": "return_to_safe_pose", "description": "撤回末端，避免继续施力。"},
+      {"order": 2, "operation": "reobserve_scene", "description": "重新测量目标位置、朝向或机构状态。"},
+      {"order": 3, "operation": "adjust_motion_parameters", "description": "修正方向、距离、角度、按压行程或放置点。"},
+      {"order": 4, "operation": "retry_skill", "description": "使用修正参数重试原技能一次。"}
+    ],
+    "verification": ["新状态变化方向与任务一致", "变化量达到技能成功阈值", "目标没有离开安全工作区"],
+    "abort_conditions": ["观测到目标被阻挡或固定", "修正参数会导致越界或碰撞", "重试后仍无有效变化"],
+    "max_retries": 1,
+    "automatic_execution": false
+  },
+  {
+    "id": "recover_unsatisfied_precondition",
+    "version": "1.0",
+    "name": "前置条件不满足恢复",
+    "failure_type": "unsatisfied_precondition",
+    "description": "当所选技能缺少夹持状态、自由夹爪、目标类型或安全路径等前置条件时，先恢复所需状态再重新规划。",
+    "applicable_skills": ["pick", "place", "push", "press", "pull", "rotate"],
+    "trigger_signals": ["Place前没有已夹持目标", "需要空闲夹爪时仍持有物体", "目标类型与技能不兼容", "必要目标或参数缺失"],
+    "recovery_steps": [
+      {"order": 1, "operation": "identify_missing_precondition", "description": "明确缺失的状态、目标或参数。"},
+      {"order": 2, "operation": "insert_prerequisite_skill", "description": "必要时插入Pick、Place或重新感知步骤。"},
+      {"order": 3, "operation": "validate_revised_plan", "description": "重新检查动作顺序、目标引用和参数范围。"},
+      {"order": 4, "operation": "execute_revised_plan", "description": "只执行通过校验的修订计划。"}
+    ],
+    "verification": ["原技能全部前置条件成立", "新增步骤没有引入状态冲突", "目标与参数均可由当前观测支持"],
+    "abort_conditions": ["缺失条件无法通过现有技能建立", "修订计划需要不存在的目标或未经支持的动作"],
+    "max_retries": 1,
+    "automatic_execution": false
+  }
+]

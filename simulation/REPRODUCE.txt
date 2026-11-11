@@ -1,0 +1,45 @@
+SkillLoop-VLM UR5e simulation reproduction package
+
+Environment
+-----------
+Python 3.10+ is recommended.
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Run the offline tests
+---------------------
+From this simulation directory:
+
+    python -m unittest discover -s tests -v
+
+Run the UR5e closed-loop pipeline
+---------------------------------
+The point-grasp backend does not require SAM2 or GraspNet:
+
+    export DASHSCOPE_API_KEY=your_key
+    python scripts/integrated_grasp_pipeline.py \
+      --xml ur5e_robotiq_table_five_cubes.xml \
+      --instruction "将绿色方块放到黄色方块上。" \
+      --grasp-backend point
+
+The program also accepts a one-line local api.key file, which is ignored by Git.
+Generated captures and outputs are ignored.
+
+Optional SAM2 / GraspNet backend
+--------------------------------
+Install requirements-optional.txt, place external repositories and checkpoints
+under external/, and pass their locations through the corresponding command-line
+arguments. External model repositories and weights are intentionally not bundled.
+
+Experiment schedule
+-------------------
+The task definitions, disturbance schedule, and analysis scripts are under
+experiments/closed_loop/. The checked-in trial_schedule.csv records the complete
+closed-loop experimental matrix.
+
+Third-party assets
+------------------
+The bundled UR5e, Robotiq 2F-85, RealSense D435i, and robosuite object assets retain
+their upstream LICENSE files.

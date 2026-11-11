@@ -1,0 +1,154 @@
+[
+  {
+    "id": "atomic_pick",
+    "version": "1.0",
+    "name": "抓取（Pick）",
+    "action": "pick",
+    "aliases": ["抓起", "拿起", "夹取", "拾取", "拿起来", "夹起", "grasp", "lift"],
+    "description": "从目标上方接近，闭合夹爪并将目标抬升到安全运输高度；动作结束时仍保持夹持。",
+    "applicable_scenarios": ["需要拿起独立可抓物体", "后续动作是Place", "需要先建立夹持状态"],
+    "parameters": {
+      "target_label": "必填；视觉目标表中完全一致的标签",
+      "grasp_z_offset": "可选；抓取高度偏移，单位米，默认-0.01",
+      "lift_height": "可选；抬升后的世界坐标Z值，单位米"
+    },
+    "preconditions": ["夹爪当前未持有物体", "目标已被感知且标签唯一", "目标位于机械臂可达范围", "目标允许从上方夹取"],
+    "success_conditions": ["目标随夹爪离开支撑面", "目标达到安全运输高度", "动作结束时目标仍被夹持"],
+    "forbidden_conditions": ["夹爪已持有其他物体", "目标是不可抓取的固定装置或容器", "目标上方路径不可达"],
+    "confusable_with": {
+      "pull": "Pick以抬升并保持夹持为目标；Pull在夹持后沿桌面拖动并释放。",
+      "place": "Pick建立夹持状态；Place消费已有夹持状态并释放物体。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.pick",
+    "function_call": "pick(target_label, grasp_z_offset=-0.01, lift_height=None)",
+    "examples": ["抓起红色方块", "拿起苹果，准备放入盘子"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_grasp_failure", "recover_unsatisfied_precondition"]
+  },
+  {
+    "id": "atomic_place",
+    "version": "1.0",
+    "name": "放置（Place）",
+    "action": "place",
+    "aliases": ["放下", "摆放", "放到", "放入", "放进", "搬到", "移到", "移动到", "收进", "释放", "put", "drop"],
+    "description": "将当前夹持的目标移动到指定世界坐标，释放物体并向上撤离。",
+    "applicable_scenarios": ["将已抓取物体移动到目标位置", "把物体放入容器", "堆叠或整理已夹持物体"],
+    "parameters": {
+      "place_xyz": "必填；放置点世界坐标[x,y,z]，单位米"
+    },
+    "preconditions": ["夹爪当前持有物体", "放置点位于可达范围", "放置点具有足够空间和支撑面"],
+    "success_conditions": ["物体在目标区域内稳定落下", "夹爪已经释放物体", "末端已从放置区域撤离"],
+    "forbidden_conditions": ["未先执行成功的Pick", "放置点越界或位于碰撞物内部", "目标区域空间不足"],
+    "confusable_with": {
+      "press": "Place会释放当前夹持物；Press对固定目标施加垂直位移且不释放物体。",
+      "pick": "Place要求已有夹持状态；Pick用于建立该状态。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.place",
+    "function_call": "place(place_xyz)",
+    "examples": ["把手中的方块放到绿色区域", "将苹果放入盘子中心"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_no_expected_state_change", "recover_unsatisfied_precondition"]
+  },
+  {
+    "id": "atomic_push",
+    "version": "1.0",
+    "name": "推动（Push）",
+    "action": "push",
+    "aliases": ["推开", "推移", "向前推", "挪开", "推出来", "往左滑", "slide away", "shove"],
+    "description": "夹爪闭合后从目标运动方向的反侧接触，并沿桌面方向推动指定距离。",
+    "applicable_scenarios": ["目标不适合抓取但可在平面滑动", "需要腾出空间", "需要将目标推离当前位置"],
+    "parameters": {
+      "target_label": "必填；视觉目标标签",
+      "direction": "必填；世界坐标XY方向向量[dx,dy]，非零",
+      "distance": "必填；推动距离，单位米，必须为正数",
+      "contact_z_offset": "可选；接触高度偏移，单位米，默认0"
+    },
+    "preconditions": ["夹爪当前未持有物体", "目标可在支撑面上滑动", "目标后方和推动路径无障碍"],
+    "success_conditions": ["目标沿指定方向产生足够位移", "目标保持在有效工作区", "机械臂与环境无碰撞"],
+    "forbidden_conditions": ["目标需要被抬起", "推动路径越过桌面边缘", "目标后方没有接触空间"],
+    "confusable_with": {
+      "pull": "Push从目标后方施力且不夹持；Pull先夹持目标，再朝指定方向拖动。",
+      "pick": "Push保持目标在支撑面上；Pick将目标抬离支撑面。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.push",
+    "function_call": "push(target_label, direction, distance, contact_z_offset=0)",
+    "examples": ["把红色方块向右推6厘米", "将挡路物体推离绿色区域"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_no_expected_state_change", "recover_unsatisfied_precondition"]
+  },
+  {
+    "id": "atomic_press",
+    "version": "1.0",
+    "name": "按压（Press）",
+    "action": "press",
+    "aliases": ["按下", "下压", "触发按钮", "按键", "触发", "启动开关", "碰一下开关", "depress", "activate"],
+    "description": "从目标上方垂直接近，下压指定行程，保持给定时间后沿原路径撤离。",
+    "applicable_scenarios": ["按下按钮或开关", "对固定目标施加短时垂直位移", "触发按压式机构"],
+    "parameters": {
+      "target_label": "与target_point二选一；视觉目标标签",
+      "target_point": "与target_label二选一；按压点世界坐标[x,y,z]",
+      "travel": "可选；下压行程，单位米，默认0.012",
+      "hold_seconds": "可选；保持时间，单位秒，默认0.5",
+      "force_threshold": "可选；期望力阈值，当前控制器仅校验参数"
+    },
+    "preconditions": ["夹爪当前未持有物体", "目标是可按压机构或明确按压点", "目标上方存在垂直接近空间"],
+    "success_conditions": ["按压机构产生预期位移或状态变化", "保持时间满足要求", "末端完成撤离"],
+    "forbidden_conditions": ["目标是需要搬运的自由物体", "同时提供target_label与target_point", "下压行程超过机构允许范围"],
+    "confusable_with": {
+      "place": "Press不释放物体且目标通常固定；Place将已夹持物释放到目标位置。",
+      "push": "Press沿世界Z轴下压；Push沿桌面XY方向移动目标。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.press",
+    "function_call": "press(target_label|target_point, travel=0.012, hold_seconds=0.5)",
+    "examples": ["按下红色按钮", "在坐标点向下按压1厘米并保持半秒"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_no_expected_state_change", "recover_unsatisfied_precondition"]
+  },
+  {
+    "id": "atomic_pull",
+    "version": "1.0",
+    "name": "拉动（Pull）",
+    "action": "pull",
+    "aliases": ["拉开", "拖动", "向后拉", "牵引", "拖过来", "拖近", "拉出", "朝近处拖", "drag", "draw"],
+    "description": "从上方抓住目标，沿桌面指定方向拖动给定距离，随后释放并撤离。",
+    "applicable_scenarios": ["目标只能从近侧施力", "需要将目标从狭窄区域拉出", "需要保持目标与桌面接触地移动"],
+    "parameters": {
+      "target_label": "必填；视觉目标标签",
+      "direction": "必填；世界坐标XY方向向量[dx,dy]，非零",
+      "distance": "必填；拖动距离，单位米，必须为正数",
+      "grasp_z_offset": "可选；抓取高度偏移，单位米，默认-0.01"
+    },
+    "preconditions": ["夹爪当前未持有物体", "目标可被夹持", "拖动路径无障碍且位于支撑面内"],
+    "success_conditions": ["目标沿指定方向产生足够位移", "动作结束后目标被释放", "目标仍位于有效工作区"],
+    "forbidden_conditions": ["目标不可夹持", "拖动路径越过桌面边缘", "任务要求目标保持被夹持"],
+    "confusable_with": {
+      "push": "Pull需要先夹持并从当前位置拖动；Push使用接触力从目标后方推动。",
+      "pick": "Pull保持目标接近支撑面并最终释放；Pick抬升目标并保持夹持。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.pull",
+    "function_call": "pull(target_label, direction, distance, grasp_z_offset=-0.01)",
+    "examples": ["把红色方块向我拉6厘米", "将抽屉把手沿Y轴正方向拉动"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_grasp_failure", "recover_no_expected_state_change", "recover_unsatisfied_precondition"]
+  },
+  {
+    "id": "atomic_rotate",
+    "version": "1.0",
+    "name": "旋转（Rotate）",
+    "action": "rotate",
+    "aliases": ["转动", "转向", "调整朝向", "扭转", "摆正方向", "转正", "换个朝向", "turn", "reorient"],
+    "description": "抓住目标并使末端绕世界Z轴旋转指定角度，释放目标后向上撤离。",
+    "applicable_scenarios": ["调整物体平面朝向", "对齐长条形目标", "改变物体姿态但基本保持位置"],
+    "parameters": {
+      "target_label": "必填；视觉目标标签",
+      "angle_degrees": "必填；非零旋转角度，单位度，正值表示逆时针",
+      "grasp_z_offset": "可选；抓取高度偏移，单位米，默认-0.01"
+    },
+    "preconditions": ["夹爪当前未持有物体", "目标可被夹持并允许绕Z轴旋转", "旋转扫掠区域无障碍"],
+    "success_conditions": ["目标朝向变化达到允许误差范围", "目标中心位置漂移受限", "动作结束后目标被释放"],
+    "forbidden_conditions": ["目标不可夹持或被固定", "旋转角度为零", "周围空间不足以完成旋转"],
+    "confusable_with": {
+      "push": "Rotate主要改变目标朝向并限制平移；Push主要改变目标平面位置。",
+      "pick": "Rotate完成姿态改变后释放；Pick只建立并保持夹持状态。"
+    },
+    "executor": "scripts.skill_executors.AtomicSkillExecutor.rotate",
+    "function_call": "rotate(target_label, angle_degrees, grasp_z_offset=-0.01)",
+    "examples": ["将红色方块逆时针旋转30度", "把长条物体转到与桌边平行"],
+    "recovery_template_ids": ["recover_unreachable_target", "recover_grasp_failure", "recover_no_expected_state_change", "recover_unsatisfied_precondition"]
+  }
+]
