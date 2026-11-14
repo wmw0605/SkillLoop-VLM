@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "task_complete": true,
+  "reason": "盘子里放置了一个红色的苹果，符合任务要求。",
+  "feedback": "盘子里放置了一个红色的苹果，符合任务要求。",
+  "observed": "五角星标记的盘子里有一个红色的苹果。",
+  "raw_text": "{\"success\": true, \"reason\": \"盘子里放置了一个红色的苹果，符合任务要求。\", \"observed\": \"五角星标记的盘子里有一个红色的苹果。\"}",
+  "image_path": "/home/user/mujoco_fr3/experiments/closed_loop/results/full_vlm_single/20261014_104853/vlm_eval.png",
+  "task": "将苹果放到盘子里。",
+  "provider": "dashscope_openai_compatible",
+  "model": "qwen3.8-flash"
+}

@@ -1,0 +1,50 @@
+{
+  "targets": [
+    {
+      "label": "盘子",
+      "pixel": [
+        138,
+        141
+      ],
+      "depth_m": 1.0975253582000732,
+      "world_point": [
+        0.375667222643001,
+        -0.11347626672936599,
+        0.7717261272994428
+      ],
+      "score": null,
+      "bbox_2d": [
+        120,
+        125,
+        157,
+        157
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": 0.09379010370509165
+    },
+    {
+      "label": "苹果",
+      "pixel": [
+        170,
+        147
+      ],
+      "depth_m": 1.0966521501541138,
+      "world_point": [
+        0.39980176487199204,
+        0.04852027362157371,
+        0.7517246971686287
+      ],
+      "score": null,
+      "bbox_2d": [
+        167,
+        142,
+        175,
+        150
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    }
+  ]
+}

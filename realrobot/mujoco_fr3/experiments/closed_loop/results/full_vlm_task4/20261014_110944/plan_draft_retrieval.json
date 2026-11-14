@@ -1,0 +1,62 @@
+{
+  "mode": "topk",
+  "task": "按照红黄蓝绿的顺序将方块堆叠到二维码上。",
+  "feedback": "",
+  "skill_top_k": 4,
+  "recovery_top_k": 2,
+  "catalog_sizes": {
+    "skills": 6,
+    "recoveries": 4
+  },
+  "catalog_text_chars": {
+    "skills": 5952,
+    "recoveries": 3227
+  },
+  "selected_skills": [
+    {
+      "rank": 1,
+      "id": "atomic_place",
+      "score": 0.03702437
+    },
+    {
+      "rank": 2,
+      "id": "atomic_press",
+      "score": 0.03359846
+    },
+    {
+      "rank": 3,
+      "id": "atomic_push",
+      "score": 0.01698705
+    },
+    {
+      "rank": 4,
+      "id": "atomic_pick",
+      "score": 0.01628391
+    }
+  ],
+  "selected_recoveries": [],
+  "context_chars": {
+    "skills": 3068,
+    "recoveries": 0,
+    "total": 3068
+  },
+  "generation": {
+    "model": "qwen3.8-flash",
+    "usage": {
+      "completion_tokens": 2582,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2171,
+        "text_tokens": 2582
+      },
+      "prompt_tokens": 3135,
+      "prompt_tokens_details": {
+        "cached_tokens": 1792,
+        "text_tokens": 3135
+      },
+      "total_tokens": 5717
+    },
+    "latency_seconds": 44.92246831700322,
+    "prompt_chars": 6455,
+    "response_chars": 767
+  }
+}

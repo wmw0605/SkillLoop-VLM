@@ -1,0 +1,257 @@
+<mujoco model="ur5e_robotiq_real_table_grasp">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10" />
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.25 0.25 0.25" specular="0.15 0.15 0.15" />
+    <rgba haze="0.18 0.22 0.28 1" />
+    <global azimuth="130" elevation="-20" />
+  </visual>
+  <statistic center="0.1 0 0.7" extent="1.8" />
+  <default>
+    <default class="ur_joint">
+      <joint damping="0.4" armature="0.02" frictionloss="0.01" />
+    </default>
+    <default class="finger_collision">
+      <geom group="3" friction="5.0 0.5 0.1" solref="-1200 -30" solimp="0.98 0.995 0.001" />
+    </default>
+    <default class="table_geom">
+      <geom type="box" rgba="0.45 0.32 0.22 1" friction="1.0 0.15 0.02" />
+    </default>
+    <default class="leg_geom">
+      <geom type="box" rgba="0.18 0.18 0.2 1" friction="0.8 0.05 0.01" />
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.26 0.38 0.52" rgb2="0.98 0.99 1.0" width="512" height="3072" />
+    <texture name="ground_tex" type="2d" builtin="checker" rgb1="0.2 0.26 0.32" rgb2="0.12 0.16 0.2" width="256" height="256" />
+    <material name="ground_mat" texture="ground_tex" texrepeat="6 6" texuniform="true" reflectance="0.15" />
+    <material name="Black" specular="0.5" shininess="0.25" rgba="0.033102 0.033102 0.033102 1" />
+    <material name="JointGrey" specular="0.5" shininess="0.25" rgba="0.278431 0.278431 0.278431 1" />
+    <material name="LinkGrey" specular="0.5" shininess="0.25" rgba="0.820392 0.820392 0.820392 1" />
+    <material name="URBlue" specular="0.5" shininess="0.25" rgba="0.490196 0.678431 0.800000 1" />
+    <material name="robotiq_dark" rgba="0.1 0.1 0.1 1" />
+    <material name="robotiq_light" rgba="0.792157 0.819608 0.933333 1" />
+    <material name="finger_pad_mat" rgba="0.02 0.02 0.025 1" />
+    <material name="cube_mat" rgba="0.89 0.55 0.18 1" />
+    <material name="orange_mat" rgba="1.0 0.55 0.0 1" />
+    <material name="lemon_mat" rgba="0.95 0.9 0.15 1" />
+    <material name="tomato_mat" rgba="0.85 0.12 0.08 1" />
+    <material name="green_box_mat" rgba="0.2 0.72 0.35 1" />
+    <material name="blue_cube_mat" rgba="0.15 0.35 0.85 1" />
+    <material name="star_mat" rgba="0.85 0.65 0.12 1" />
+    <material name="d435i_silver" rgba="0.75 0.78 0.8 1" />
+    <material name="distractor_gray_mat" rgba="0.45 0.48 0.52 1" />
+    <material name="distractor_dark_mat" rgba="0.08 0.09 0.10 1" />
+    <material name="plate_ceramic_mat" rgba="0.18 0.24 0.30 1" specular="0.35" shininess="0.45" />
+    <material name="plate_rim_mat" rgba="0.10 0.14 0.18 1" specular="0.45" shininess="0.55" />
+    <material name="apple_mat" rgba="0.72 0.08 0.06 1" specular="0.25" shininess="0.2" />
+    <material name="apple_stem_mat" rgba="0.22 0.12 0.04 1" />
+    <material name="knife_blade_mat" rgba="0.72 0.74 0.76 1" specular="0.65" shininess="0.75" />
+    <material name="knife_handle_mat" rgba="0.08 0.08 0.09 1" specular="0.15" shininess="0.2" />
+    <material name="cardboard_mat" rgba="0.64 0.46 0.28 1" specular="0.15" shininess="0.1" />
+    <model name="robotiq_2f85_model" file="official_assets/mujoco_menagerie/robotiq_2f85/2f85.xml" />
+    <model name="d435i_model" file="official_assets/mujoco_menagerie/realsense_d435i/d435i.xml" />
+    <model name="rs_lemon_model" file="official_assets/robosuite_objects/lemon.xml" />
+    <model name="rs_bread_model" file="official_assets/robosuite_objects/bread.xml" />
+    <model name="rs_can_model" file="official_assets/robosuite_objects/can.xml" />
+    <model name="rs_cereal_model" file="official_assets/robosuite_objects/cereal.xml" />
+    <model name="rs_milk_model" file="official_assets/robosuite_objects/milk.xml" />
+    <model name="rs_bottle_model" file="official_assets/robosuite_objects/bottle.xml" />
+    <material name="ur_black" specular="0.5" shininess="0.25" rgba="0.033 0.033 0.033 1" />
+    <material name="ur_jointgray" specular="0.5" shininess="0.25" rgba="0.278 0.278 0.278 1" />
+    <material name="ur_linkgray" specular="0.5" shininess="0.25" rgba="0.82 0.82 0.82 1" />
+    <material name="ur_blue" specular="0.5" shininess="0.25" rgba="0.49 0.678 0.8 1" />
+    <mesh name="ur_base_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/base_0.obj" />
+    <mesh name="ur_base_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/base_1.obj" />
+    <mesh name="ur_shoulder_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/shoulder_0.obj" />
+    <mesh name="ur_shoulder_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/shoulder_1.obj" />
+    <mesh name="ur_shoulder_2" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/shoulder_2.obj" />
+    <mesh name="ur_upperarm_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/upperarm_0.obj" />
+    <mesh name="ur_upperarm_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/upperarm_1.obj" />
+    <mesh name="ur_upperarm_2" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/upperarm_2.obj" />
+    <mesh name="ur_upperarm_3" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/upperarm_3.obj" />
+    <mesh name="ur_forearm_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/forearm_0.obj" />
+    <mesh name="ur_forearm_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/forearm_1.obj" />
+    <mesh name="ur_forearm_2" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/forearm_2.obj" />
+    <mesh name="ur_forearm_3" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/forearm_3.obj" />
+    <mesh name="ur_wrist1_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist1_0.obj" />
+    <mesh name="ur_wrist1_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist1_1.obj" />
+    <mesh name="ur_wrist1_2" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist1_2.obj" />
+    <mesh name="ur_wrist2_0" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist2_0.obj" />
+    <mesh name="ur_wrist2_1" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist2_1.obj" />
+    <mesh name="ur_wrist2_2" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist2_2.obj" />
+    <mesh name="ur_wrist3" file="official_assets/mujoco_menagerie/universal_robots_ur5e/assets/wrist3.obj" />
+  </asset>
+  <worldbody>
+    <light pos="0.5 2.8 2.2" dir="-0.1 -0.2 -1" directional="true" />
+    <light pos="-0.8 0.8 1.6" diffuse="0.35 0.35 0.4" specular="0.1 0.1 0.1" />
+    <geom name="floor" type="plane" size="0 0 0.05" material="ground_mat" />
+    <camera name="overview" pos="1.15 -1.35 1.35" xyaxes="0.77 0.64 0 -0.33 0.39 0.86" />
+    <camera name="grasp_close" pos="0.18 -0.75 1.02" xyaxes="0.99 0.1 0 -0.05 0.48 0.88" />
+    <body name="d435i_global" pos="1.1 0 1.7" euler="0 -23558 1.5708">
+      <attach model="d435i_model" body="d435i" prefix="global_d435i_" />
+      <camera name="d435i_global_rgb" pos="0.0325 0 0.075" quat="0.02692885 0.99947584 -0.01282090 0.01258969" fovy="58" />
+      <camera name="d435i_global_depth" pos="-0.0075 0 0.075" quat="0.02708540 0.99962452 0.00295821 -0.00290625" fovy="58" />
+    </body>
+    <body name="table" pos="0.18 0 0.37">
+      <geom name="table_top" class="table_geom" size="0.52 0.78 0.03" pos="0 0 0.35" />
+      <geom class="leg_geom" size="0.04 0.04 0.35" pos="0.44 0.7 0" />
+      <geom class="leg_geom" size="0.04 0.04 0.35" pos="0.44 -0.7 0" />
+      <geom class="leg_geom" size="0.04 0.04 0.35" pos="-0.44 0.7 0" />
+      <geom class="leg_geom" size="0.04 0.04 0.35" pos="-0.44 -0.7 0" />
+    </body>
+    <body name="plate" pos="0.36 -0.10 0.762">
+      <geom name="plate_rim" type="cylinder" size="0.102 0.005" material="plate_rim_mat" friction="1.2 0.2 0.02" solref="-1500 -40" />
+      <geom name="plate_inner" type="cylinder" size="0.084 0.006" pos="0 0 0.002" material="plate_ceramic_mat" friction="1.2 0.2 0.02" solref="-1500 -40" />
+      <geom name="plate_lip_0" type="box" size="0.028 0.006 0.010" pos="0.095 0 0.016" euler="0 0 1.5708" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_1" type="box" size="0.028 0.006 0.010" pos="0.0672 0.0672 0.016" euler="0 0 2.3562" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_2" type="box" size="0.028 0.006 0.010" pos="0 0.095 0.016" euler="0 0 3.1416" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_3" type="box" size="0.028 0.006 0.010" pos="-0.0672 0.0672 0.016" euler="0 0 3.9270" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_4" type="box" size="0.028 0.006 0.010" pos="-0.095 0 0.016" euler="0 0 4.7124" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_5" type="box" size="0.028 0.006 0.010" pos="-0.0672 -0.0672 0.016" euler="0 0 5.4978" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_6" type="box" size="0.028 0.006 0.010" pos="0 -0.095 0.016" euler="0 0 0" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <geom name="plate_lip_7" type="box" size="0.028 0.006 0.010" pos="0.0672 -0.0672 0.016" euler="0 0 0.7854" material="plate_rim_mat" friction="1.5 0.25 0.05" solref="-1500 -40" />
+      <site name="plate_center" pos="0 0 0.012" rgba="0.45 0.55 0.65 0.45" />
+    </body>
+    <!-- Task 6 only: moved into the plate by benchmark initialization. -->
+    <body name="plate_item" pos="0.48 -0.42 0.78">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.05" diaginertia="6e-6 6e-6 6e-6" />
+      <geom name="plate_item_geom" type="box" size="0.020 0.020 0.020" rgba="0.18 0.65 0.86 1" friction="1.4 0.2 0.02" />
+    </body>
+    <!-- Task 5 only: a fixed tabletop screen, positioned by benchmark setup. -->
+    <body name="task_occluder" pos="1.40 0 0.80">
+      <geom name="task_occluder_geom" type="box" size="0.018 0.040 0.050" rgba="0.38 0.40 0.44 1" friction="1.0 0.1 0.01" />
+    </body>
+    <body name="lemon" pos="0.28 -0.13 0.795" euler="0 0 -0.45">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.10" diaginertia="2.5e-4 2.5e-4 2.5e-4" />
+      <attach model="rs_lemon_model" body="object" prefix="lemon_asset_" />
+    </body>
+    <body name="bread" pos="0.39 -0.08 0.805" euler="0 0 0.35">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.07" diaginertia="2e-4 2e-4 2e-4" />
+      <attach model="rs_bread_model" body="object" prefix="bread_asset_" />
+    </body>
+    <body name="can" pos="0.25 0.07 0.820" euler="0 0 0.15">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.12" diaginertia="3e-4 3e-4 1.5e-4" />
+      <attach model="rs_can_model" body="object" prefix="can_asset_" />
+    </body>
+    <body name="knife" pos="0.34 0.04 0.764" euler="0 0 -0.70">
+      <freejoint />
+      <inertial pos="-0.015 0 0" mass="0.06" diaginertia="1.8e-4 1.8e-5 1.8e-4" />
+      <geom name="knife_blade" type="box" size="0.060 0.008 0.0025" pos="0.030 0 0.0025" material="knife_blade_mat" friction="0.85 0.06 0.01" solref="-1200 -35" />
+      <geom name="knife_tip" type="box" size="0.018 0.006 0.0025" pos="0.098 0 0.0025" euler="0 0 0.38" material="knife_blade_mat" friction="0.85 0.06 0.01" solref="-1200 -35" />
+      <geom name="knife_handle" type="box" size="0.036 0.012 0.006" pos="-0.052 0 0.006" material="knife_handle_mat" friction="1.4 0.15 0.02" solref="-1200 -35" />
+    </body>
+    <body name="apple" pos="0.43 0.10 0.781">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.11" diaginertia="2.8e-4 2.8e-4 2.8e-4" />
+      <geom name="apple_body" type="sphere" size="0.030" material="apple_mat" friction="1.0 0.08 0.02" solref="-1500 -40" />
+      <geom name="apple_stem" type="cylinder" size="0.003 0.012" pos="0 0 0.034" material="apple_stem_mat" contype="0" conaffinity="0" />
+    </body>
+    <body name="cereal_box" pos="0.42 0.22 0.860" euler="0 0 0.18">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.18" diaginertia="8e-4 6e-4 3e-4" />
+      <attach model="rs_cereal_model" body="object" prefix="cereal_asset_" />
+    </body>
+    <body name="milk_carton" pos="0.30 0.19 0.845" euler="0 0 -0.30">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.16" diaginertia="6e-4 4e-4 3e-4" />
+      <attach model="rs_milk_model" body="object" prefix="milk_asset_" />
+    </body>
+    <body name="bottle" pos="0.20 -0.02 0.842" euler="0 0 0.20">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.13" diaginertia="5e-4 5e-4 1.5e-4" />
+      <attach model="rs_bottle_model" body="object" prefix="bottle_asset_" />
+    </body>
+    <body name="cardboard_box" pos="0.24 -0.20 0.785" euler="0 0 0.45">
+      <freejoint />
+      <inertial pos="0 0 0" mass="0.08" diaginertia="2.0e-4 1.6e-4 1.8e-4" />
+      <geom name="cardboard_box_geom" type="box" size="0.034 0.026 0.025" material="cardboard_mat" friction="1.2 0.12 0.02" solref="-1200 -35" />
+    </body>
+    <body name="base" pos="-0.18 0 0.76">
+      <inertial mass="4.0" pos="0 0 0" diaginertia="0.00443333156 0.00443333156 0.0072" />
+      <geom type="mesh" mesh="ur_base_0" material="ur_black" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="ur_base_1" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+      <body name="shoulder_link" pos="0 0 0.163">
+        <inertial mass="3.7" pos="0 0 0" diaginertia="0.0102675 0.0102675 0.00666" />
+        <joint name="shoulder_pan_joint" axis="0 0 1" range="-6.28319 6.28319" damping="0.4" armature="0.02" frictionloss="0.01" />
+        <geom type="mesh" mesh="ur_shoulder_0" material="ur_blue" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="ur_shoulder_1" material="ur_black" contype="0" conaffinity="0" group="2" />
+        <geom type="mesh" mesh="ur_shoulder_2" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+        <geom type="capsule" size="0.06 0.06" pos="0 0 -0.04" group="3" />
+        <body name="upper_arm_link" pos="0 0.138 0" quat="1 0 1 0">
+          <inertial mass="8.393" pos="0 0 0.2125" diaginertia="0.133886 0.133886 0.0151074" />
+          <joint name="shoulder_lift_joint" axis="0 1 0" range="-6.28319 6.28319" damping="0.4" armature="0.02" frictionloss="0.01" />
+          <geom type="mesh" mesh="ur_upperarm_0" material="ur_linkgray" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="ur_upperarm_1" material="ur_black" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="ur_upperarm_2" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+          <geom type="mesh" mesh="ur_upperarm_3" material="ur_blue" contype="0" conaffinity="0" group="2" />
+          <geom type="capsule" pos="0 -0.04 0" quat="1 1 0 0" size="0.06 0.06" group="3" />
+          <geom type="capsule" size="0.05 0.2" pos="0 0 0.2" group="3" />
+          <body name="forearm_link" pos="0 -0.131 0.425">
+            <inertial mass="2.275" pos="0 0 0.196" diaginertia="0.0311796 0.0311796 0.004095" />
+            <joint name="elbow_joint" axis="0 1 0" range="-3.1415 3.1415" damping="0.4" armature="0.02" frictionloss="0.01" />
+            <geom type="mesh" mesh="ur_forearm_0" material="ur_blue" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="ur_forearm_1" material="ur_linkgray" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="ur_forearm_2" material="ur_black" contype="0" conaffinity="0" group="2" />
+            <geom type="mesh" mesh="ur_forearm_3" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+            <geom type="capsule" pos="0 0.08 0" quat="1 1 0 0" size="0.055 0.06" group="3" />
+            <geom type="capsule" size="0.038 0.19" pos="0 0 0.2" group="3" />
+            <body name="wrist_1_link" pos="0 0 0.392" quat="1 0 1 0">
+              <inertial mass="1.219" pos="0 0.127 0" diaginertia="0.0025599 0.0025599 0.0021942" />
+              <joint name="wrist_1_joint" axis="0 1 0" range="-6.28319 6.28319" damping="0.4" armature="0.02" frictionloss="0.01" />
+              <geom type="mesh" mesh="ur_wrist1_0" material="ur_black" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="ur_wrist1_1" material="ur_blue" contype="0" conaffinity="0" group="2" />
+              <geom type="mesh" mesh="ur_wrist1_2" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+              <geom type="capsule" pos="0 0.05 0" quat="1 1 0 0" size="0.04 0.07" group="3" />
+              <body name="wrist_2_link" pos="0 0.127 0">
+                <inertial mass="1.219" pos="0 0 0.1" diaginertia="0.0025599 0.0025599 0.0021942" />
+                <joint name="wrist_2_joint" axis="0 0 1" range="-6.28319 6.28319" damping="0.4" armature="0.02" frictionloss="0.01" />
+                <geom type="mesh" mesh="ur_wrist2_0" material="ur_black" contype="0" conaffinity="0" group="2" />
+                <geom type="mesh" mesh="ur_wrist2_1" material="ur_blue" contype="0" conaffinity="0" group="2" />
+                <geom type="mesh" mesh="ur_wrist2_2" material="ur_jointgray" contype="0" conaffinity="0" group="2" />
+                <geom type="capsule" size="0.04 0.06" pos="0 0 0.04" group="3" />
+                <geom type="capsule" pos="0 0.02 0.1" quat="1 1 0 0" size="0.04 0.04" group="3" />
+                <body name="wrist_3_link" pos="0 0 0.1">
+                  <inertial mass="0.1889" pos="0 0.0771683 0" quat="1 0 0 1" diaginertia="0.000132134 9.90863e-05 9.90863e-05" />
+                  <joint name="wrist_3_joint" axis="0 1 0" range="-6.28319 6.28319" damping="0.4" armature="0.02" frictionloss="0.01" />
+                  <geom type="mesh" mesh="ur_wrist3" material="ur_linkgray" contype="0" conaffinity="0" group="2" />
+                  <geom type="cylinder" pos="0 0.08 0" quat="1 1 0 0" size="0.04 0.02" group="3" />
+                  <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0" size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+                  <frame pos="0 0.1 0" quat="-1 1 0 0">
+                    <attach model="robotiq_2f85_model" body="base_mount" prefix="robotiq_" />
+                    <site name="d435i_mount_site" pos="0.01 0.05 0.02" quat="0 0 0 -1" size="0.006" rgba="0.1 0.6 1 0.55" group="4" />
+                    <body name="d435i" pos="0.01 0.05 0.02" quat="0 0 0 -1">
+                      <attach model="d435i_model" body="d435i" prefix="wrist_d435i_" />
+                      <camera name="d435i_rgb" pos="0.0325 0 0.075" quat="0.10374867 -0.68579250 0.70986520 -0.12254086" fovy="42.5" />
+                      <camera name="d435i_depth" pos="-0.0075 0 0.075" quat="0.07440790 -0.68443208 0.71923546 -0.09336241" fovy="58" />
+                    </body>
+                  </frame>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- Keep the scoped apple grasp sticky without changing every object in the scene. -->
+    <pair geom1="apple_body" geom2="table_top" condim="6" friction="1.8 1.8 0.25 0.12 0.12" solref="-2000 -50" solimp="0.99 0.999 0.0005" />
+    <pair geom1="apple_body" geom2="robotiq_left_pad1" condim="6" friction="4.0 4.0 0.35 0.08 0.08" solref="-2500 -60" solimp="0.99 0.999 0.0005" />
+    <pair geom1="apple_body" geom2="robotiq_left_pad2" condim="6" friction="4.0 4.0 0.35 0.08 0.08" solref="-2500 -60" solimp="0.99 0.999 0.0005" />
+    <pair geom1="apple_body" geom2="robotiq_right_pad1" condim="6" friction="4.0 4.0 0.35 0.08 0.08" solref="-2500 -60" solimp="0.99 0.999 0.0005" />
+    <pair geom1="apple_body" geom2="robotiq_right_pad2" condim="6" friction="4.0 4.0 0.35 0.08 0.08" solref="-2500 -60" solimp="0.99 0.999 0.0005" />
+  </contact>
+  <actuator>
+    <position name="shoulder_pan_ctrl" joint="shoulder_pan_joint" kp="2500" kv="250" ctrlrange="-6.28319 6.28319" />
+    <position name="shoulder_lift_ctrl" joint="shoulder_lift_joint" kp="2500" kv="250" ctrlrange="-6.28319 6.28319" />
+    <position name="elbow_ctrl" joint="elbow_joint" kp="2200" kv="220" ctrlrange="-3.14159 3.14159" />
+    <position name="wrist_1_ctrl" joint="wrist_1_joint" kp="1200" kv="120" ctrlrange="-6.28319 6.28319" />
+    <position name="wrist_2_ctrl" joint="wrist_2_joint" kp="1200" kv="120" ctrlrange="-6.28319 6.28319" />
+    <position name="wrist_3_ctrl" joint="wrist_3_joint" kp="1200" kv="120" ctrlrange="-6.28319 6.28319" />
+  </actuator>
+</mujoco>

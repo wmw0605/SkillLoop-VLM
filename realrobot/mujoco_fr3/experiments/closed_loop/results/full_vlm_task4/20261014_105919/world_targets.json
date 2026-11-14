@@ -1,0 +1,119 @@
+{
+  "targets": [
+    {
+      "label": "红色方块",
+      "pixel": [
+        246,
+        241
+      ],
+      "depth_m": 1.1612870693206787,
+      "world_point": [
+        0.252373395238921,
+        -0.1991014008339529,
+        0.8008040140056784
+      ],
+      "score": null,
+      "bbox_2d": [
+        237,
+        229,
+        256,
+        253
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "黄色方块",
+      "pixel": [
+        242,
+        269
+      ],
+      "depth_m": 1.0934771299362183,
+      "world_point": [
+        0.3522194391582451,
+        -0.20340313254308115,
+        0.800749432315851
+      ],
+      "score": null,
+      "bbox_2d": [
+        230,
+        256,
+        253,
+        282
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "蓝色方块",
+      "pixel": [
+        236,
+        303
+      ],
+      "depth_m": 1.0268363952636719,
+      "world_point": [
+        0.4511894272736586,
+        -0.1999468382164785,
+        0.8006991195304329
+      ],
+      "score": null,
+      "bbox_2d": [
+        225,
+        288,
+        248,
+        318
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "绿色方块",
+      "pixel": [
+        318,
+        272
+      ],
+      "depth_m": 1.0878312587738037,
+      "world_point": [
+        0.3622759441124898,
+        -0.006774258408797994,
+        0.8007458872236699
+      ],
+      "score": null,
+      "bbox_2d": [
+        308,
+        258,
+        328,
+        286
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "二维码",
+      "pixel": [
+        435,
+        279
+      ],
+      "depth_m": 1.1204098463058472,
+      "world_point": [
+        0.359418502825239,
+        0.29579485061846045,
+        0.7587432443137532
+      ],
+      "score": null,
+      "bbox_2d": [
+        418,
+        267,
+        452,
+        293
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": 0.0439912767727097
+    }
+  ]
+}

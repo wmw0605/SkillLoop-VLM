@@ -1,0 +1,52 @@
+{
+  "image_path": "/home/user/mujoco_fr3/experiments/closed_loop/results/full_vlm_single/20261014_104853/perception_rgb.png",
+  "coordinate_space": "normalized_0_1000_converted_once_to_pixels",
+  "image_size": [
+    640,
+    480
+  ],
+  "provider": "dashscope_openai_compatible",
+  "model": "qwen3.8-flash",
+  "targets": [
+    {
+      "label": "盘子",
+      "bbox_2d": [
+        238,
+        248,
+        320,
+        313
+      ],
+      "point_2d": [
+        279,
+        281
+      ]
+    },
+    {
+      "label": "柠檬",
+      "bbox_2d": [
+        268,
+        245,
+        289,
+        266
+      ],
+      "point_2d": [
+        279,
+        255
+      ]
+    },
+    {
+      "label": "苹果",
+      "bbox_2d": [
+        348,
+        283,
+        372,
+        307
+      ],
+      "point_2d": [
+        360,
+        295
+      ]
+    }
+  ],
+  "raw_text": "{\"targets\": [{\"label\": \"盘子\", \"bbox_2d\": [373, 518, 501, 654], \"point_2d\": [437, 586]}, {\"label\": \"柠檬\", \"bbox_2d\": [420, 512, 453, 555], \"point_2d\": [436, 533]}, {\"label\": \"苹果\", \"bbox_2d\": [545, 590, 582, 640], \"point_2d\": [563, 615]}]}"
+}

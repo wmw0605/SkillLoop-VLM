@@ -1,0 +1,286 @@
+# UR5 demo 固定航点
+#
+# 运动控制必须使用 position_rad；position_deg 仅供人工核对。
+# 该 Home 点由 2026-09-15 的机器人实测状态记录。
+
+waypoints:
+  home:
+    description: "安全待机姿态（实测记录）"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 1.5261656045913696
+      - -2.105464283620016
+      - 1.8630456924438477
+      - -1.3512280623065394
+      - -1.5641472975360315
+      - 1.5331839323043823
+    position_deg:
+      - 87.443
+      - -120.634
+      - 106.745
+      - -77.419
+      - -89.619
+      - 87.845
+
+    # 记录关节角时，/tcp_pose_broadcaster/pose 同时发布的参考值。
+    # 示教器曾显示 TCP Z=0.6982，而此处 Z=0.469818；在确认活动 TCP
+    # 和夹爪工具偏移之前，不要使用该 TCP 值执行贴近物体的笛卡尔运动。
+    measured_tcp_reference:
+      frame_id: base
+      position_m:
+        x: 0.10162766075023487
+        y: -0.26479112887239187
+        z: 0.46981828056825686
+      orientation_xyzw:
+        x: 0.706988497475882
+        y: 0.7070494568578591
+        z: -0.003616271011848961
+        w: 0.015337945682845392
+      rotation_vector_rad:
+        rx: 2.199640268
+        ry: 2.199829930
+        rz: -0.011251237
+      tcp_definition_verified: false
+
+
+  bottle_safe:
+    description: "货架与实验区域之间的高位安全过渡点（实测记录）"
+    recorded_at: "2026-09-18 10:58:27"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - -0.0551250616656702
+      - -2.68839389482607
+      - 2.72382760047913
+      - -3.20866662660708
+      - -1.4681227842914
+      - 1.53125774860382
+    position_deg:
+      - -3.158433379
+      - -154.033623842
+      - 156.063825629
+      - -183.843055569
+      - -84.117239347
+      - 87.734606342
+    measured_tcp_reference:
+      frame_id: base
+      child_frame_id: tool0
+      position_m:
+        x: -0.094906152237
+        y: -0.113339143306
+        z: 0.359827629811
+      orientation_xyzw:
+        x: -0.693924958320
+        y: -0.029028464638
+        z: 0.719453677090
+        w: -0.003450649641
+      source: "机器人模型 TF(base -> tool0)，不是示教器活动 TCP"
+      tcp_definition_verified: false
+  bottle_grasp:
+    description: "瓶口抓取位置（实测记录）"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 0.23558102548122406
+      - -1.1003497282611292
+      - 2.478506565093994
+      - -4.392409269009725
+      - -1.8586753050433558
+      - 1.535133957862854
+    position_deg:
+      - 13.497798493
+      - -63.045395418
+      - 142.007965675
+      - -251.666513008
+      - -106.494250464
+      - 87.956696773
+
+    measured_tcp_reference:
+      frame_id: base
+      position_m:
+        x: -0.3285031713470721
+        y: -0.16809979058198876
+        z: 0.16766522913268928
+      orientation_xyzw:
+        x: -0.7477112369990769
+        y: -0.003623432030923801
+        z: 0.6624708005614055
+        w: 0.04524616236939827
+      rotation_vector_rad:
+        rx: -2.283657660260
+        ry: -0.011066676418
+        rz: 2.023316547271
+      tcp_definition_verified: false
+
+  bottle_lift:
+    description: "夹持瓶子后的抬升位置（实测记录）"
+    recorded_at: "2026-09-17"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 0.24913856387138367
+      - -1.7089970747577112
+      - 2.5768773555755615
+      - -3.9636104742633265
+      - -1.8310044447528284
+      - 1.5440831184387207
+    position_deg:
+      - 14.274588224
+      - -97.918319584
+      - 147.644196797
+      - -227.098151809
+      - -104.908826954
+      - 88.469445904
+    measured_tcp_reference:
+      frame_id: base
+      child_frame_id: tool0
+      position_m:
+        x: -0.248660533458
+        y: -0.154803684792
+        z: 0.302790170794
+      orientation_xyzw:
+        x: 0.721738429667
+        y: 0.006370090093
+        z: -0.691884440472
+        w: -0.018681063336
+      source: "由机器人模型 TF(base -> tool0) 计算；不是示教器活动 TCP"
+      tcp_definition_verified: false
+    vertical_lift_verified: true
+
+  vessel_above:
+    description: "由 Qt 控制面板记录的实测位置"
+    recorded_at: "2026-09-18 11:06:58"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 1.08235228061676
+      - -1.65362483659853
+      - 2.20696115493774
+      - -3.57562238374819
+      - -1.53369933763613
+      - 1.54527938365936
+    position_deg:
+      - 62.014217626
+      - -94.745724035
+      - 126.449559727
+      - -204.868071721
+      - -87.874499089
+      - 88.537986852
+    measured_tcp_reference:
+      frame_id: base
+      child_frame_id: tool0
+      position_m:
+        x: -0.083826089372
+        y: -0.398999175984
+        z: 0.392118090618
+      orientation_xyzw:
+        x: 0.630561038549
+        y: 0.400214806356
+        z: -0.566737403080
+        w: 0.347893089020
+      source: "机器人模型 TF(base -> tool0)，不是示教器活动 TCP"
+      tcp_definition_verified: false
+
+  press_prepare:
+    description: "由 Qt 控制面板记录的实测位置"
+    recorded_at: "2026-09-18 11:21:16"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 1.08193290233612
+      - -1.95224124590029
+      - 1.46452379226685
+      - -1.06760770479311
+      - -1.55663091341128
+      - 1.54489660263062
+    position_deg:
+      - 61.990189020
+      - -111.855183981
+      - 83.911032293
+      - -61.169415660
+      - -89.188381598
+      - 88.516055115
+    measured_tcp_reference:
+      frame_id: base
+      child_frame_id: tool0
+      position_m:
+        x: -0.030899144151
+        y: -0.301382484966
+        z: 0.584490251148
+      orientation_xyzw:
+        x: 0.847659275430
+        y: 0.530356247709
+        z: 0.011673864795
+        w: 0.007728141749
+      source: "机器人模型 TF(base -> tool0)，不是示教器活动 TCP"
+      tcp_definition_verified: false
+
+  press_above:
+    description: "旋转搅拌按钮正上方的按压准备位置（实测记录）"
+    recorded_at: "2026-09-18 11:23:21"
+    joint_names:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    position_rad:
+      - 1.39931976795197
+      - -1.19505530992617
+      - 1.33754873275757
+      - -1.78393680254091
+      - -1.59882003465761
+      - -0.0471013228045862
+    position_deg:
+      - 80.175116893
+      - -68.471625543
+      - 76.635897280
+      - -102.212049704
+      - -91.605640187
+      - -2.698707006
+    measured_tcp_reference:
+      frame_id: base
+      child_frame_id: tool0
+      position_m:
+        x: -0.001499955253
+        y: -0.653488428653
+        z: 0.354697388571
+      orientation_xyzw:
+        x: 0.061659679775
+        y: 0.997389068415
+        z: -0.035835884455
+        w: -0.011354271510
+      source: "机器人模型 TF(base -> tool0)，不是示教器活动 TCP"
+      tcp_definition_verified: false

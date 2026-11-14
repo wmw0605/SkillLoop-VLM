@@ -1,0 +1,62 @@
+{
+  "mode": "topk",
+  "task": "将绿色方块放到距离其最远的方块上。",
+  "feedback": "",
+  "skill_top_k": 4,
+  "recovery_top_k": 2,
+  "catalog_sizes": {
+    "skills": 6,
+    "recoveries": 4
+  },
+  "catalog_text_chars": {
+    "skills": 5952,
+    "recoveries": 3227
+  },
+  "selected_skills": [
+    {
+      "rank": 1,
+      "id": "atomic_place",
+      "score": 1.08925279
+    },
+    {
+      "rank": 2,
+      "id": "atomic_push",
+      "score": 0.05659863
+    },
+    {
+      "rank": 3,
+      "id": "atomic_pull",
+      "score": 0.05190066
+    },
+    {
+      "rank": 4,
+      "id": "atomic_pick",
+      "score": 0.04122428
+    }
+  ],
+  "selected_recoveries": [],
+  "context_chars": {
+    "skills": 3006,
+    "recoveries": 0,
+    "total": 3006
+  },
+  "generation": {
+    "model": "qwen3.8-flash",
+    "usage": {
+      "completion_tokens": 744,
+      "completion_tokens_details": {
+        "reasoning_tokens": 662,
+        "text_tokens": 744
+      },
+      "prompt_tokens": 2553,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 2553
+      },
+      "total_tokens": 3297
+    },
+    "latency_seconds": 11.30806542999926,
+    "prompt_chars": 5307,
+    "response_chars": 136
+  }
+}

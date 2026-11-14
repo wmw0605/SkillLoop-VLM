@@ -1,0 +1,84 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "success": true,
+      "physical_result": {
+        "task_id": 3,
+        "success": true,
+        "checks": {
+          "apple_in_plate": true
+        },
+        "positions": {
+          "apple": [
+            0.35639201375701446,
+            -0.07726843409983931,
+            0.7994903077272436
+          ],
+          "plate": [
+            0.36,
+            -0.1,
+            0.762
+          ],
+          "plate_item": [
+            0.48000000000124216,
+            -0.41999999999875454,
+            0.7698922445797832
+          ]
+        },
+        "cleared_at": null,
+        "apple_entered_at": null,
+        "sim_time": 11.698000000000576
+      },
+      "detections_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/detections.json",
+      "targets_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/world_targets.json",
+      "raw_plan_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/plan_raw.json",
+      "plan_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/plan.json",
+      "plan_provenance_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/plan_provenance.json",
+      "vlm_eval_image": "experiments/closed_loop/results/full_vlm_single/20261014_105146/vlm_eval.png",
+      "vlm_eval_json": "experiments/closed_loop/results/full_vlm_single/20261014_105146/vlm_eval.json",
+      "vlm_feedback": "五角星标记位于桌面上一个青色立方体上，而该物体并非任务要求的苹果，且苹果（红色球体）位于盘子内而非目标区域。",
+      "observation": {
+        "sensor_noise": {
+          "level": "none",
+          "rgb_sigma": 0.0,
+          "rgb_brightness": 0.0,
+          "depth_sigma": 0.0,
+          "depth_dropout": 0.0,
+          "depth_dropout_pixels": 0
+        },
+        "rgb_path": "experiments/closed_loop/results/full_vlm_single/20261014_105146/perception_rgb.png",
+        "depth_path": "experiments/closed_loop/results/full_vlm_single/20261014_105146/perception_depth.npy",
+        "camera": "d435i_global_depth",
+        "camera_pose_world": {
+          "position": [
+            1.0460256496796525,
+            -0.007499999999949399,
+            1.6479253467846673
+          ],
+          "rotation_matrix": [
+            [
+              0.008296402995502161,
+              -0.7322554845409233,
+              0.6809794967963971
+            ],
+            [
+              0.9999655842564465,
+              0.006075300158586261,
+              -0.005649869967256083
+            ],
+            [
+              -6.574414845861298e-09,
+              0.6810029339787906,
+              0.7322806865623859
+            ]
+          ],
+          "sim_time": 1.8000000000000014
+        },
+        "raw_detections_path": "experiments/closed_loop/results/full_vlm_single/20261014_105146/detections_raw.json"
+      },
+      "global_capture_dir": "/home/user/mujoco_fr3/captures/global_sequence/cycle_010",
+      "global_capture_frames": 50
+    }
+  ]
+}

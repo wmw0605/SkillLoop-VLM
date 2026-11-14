@@ -1,0 +1,32 @@
+{
+  "source": "external_llm_planner",
+  "planner_command": "python scripts/rag_plan_qwen3.py --task \"{task}\" --targets-json \"{targets_json}\" --output \"{output_json}\" --retrieval-query \"{retrieval_query}\" --feedback \"{feedback}\" --retrieval-mode \"{retrieval_mode}\" --skill-top-k \"{skill_top_k}\" --recovery-top-k \"{recovery_top_k}\"",
+  "planner_source": {
+    "path": "/home/user/mujoco_fr3/scripts/rag_plan_qwen3.py",
+    "sha256": "2ca0ac01a257c51e1ce3fe24984278b9dd51759c3679559d26837963ebde7e23",
+    "generation_backend": "dashscope_openai_compatible",
+    "required_llm_markers": [
+      "from dashscope_client import",
+      "chat_completion(",
+      "llm_plan("
+    ],
+    "llm_generation_verified": true
+  },
+  "draft_plan_json": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/plan_draft.json",
+  "planner_review_passes": 2,
+  "review_artifacts": [],
+  "raw_plan_json": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/plan_raw.json",
+  "execution_plan_json": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/plan.json",
+  "raw_steps_sha256": "e2344b38deb8348787a16fb8af5c9d2d95c66efa270a77aa2fe99ccadd336669",
+  "execution_steps_sha256": "e2344b38deb8348787a16fb8af5c9d2d95c66efa270a77aa2fe99ccadd336669",
+  "sequence_preserved": true,
+  "code_generated_steps": 0,
+  "code_reordered_steps": false,
+  "code_generated_destinations": 0,
+  "validation_only": true,
+  "execution_safety_policy": {
+    "semantic_destination_preserved_in_plan": true,
+    "preserve_model_xy": true,
+    "minimum_release_z": 0.8
+  }
+}

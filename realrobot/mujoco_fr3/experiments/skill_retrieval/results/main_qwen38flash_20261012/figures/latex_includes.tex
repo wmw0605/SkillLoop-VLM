@@ -1,0 +1,15 @@
+% Retrieval ablation
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figures/retrieval_ablation.pdf}
+  \caption{Recall-context tradeoff for different retrieval depths on 60 fixed tasks. Top-4 is the smallest setting with complete skill recall on every task.}
+  \label{fig:retrieval-ablation}
+\end{figure}
+
+% Main comparison
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/main_comparison.pdf}
+  \caption{Top-4 retrieval versus the full static prompt on 60 tasks using Qwen3.8-Flash. Both methods produced valid plans; two static-prompt plans omitted the Place action. Latency was measured with four concurrent API workers.}
+  \label{fig:retrieval-main}
+\end{figure}

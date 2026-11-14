@@ -1,0 +1,16 @@
+# Verified hand-eye result copied from
+# ~/.ros2/easy_handeye2/calibrations/ur5_d435i_eih.calib on 2026-10-20.
+# Recalibrate and update this file after moving the camera or mount.
+hand_eye:
+  parent: tool0
+  child: camera_color_optical_frame
+  translation_m: [-0.1286141130933902, 0.02394671860892051, 0.011081462015738959]
+  rotation_xyzw: [-0.04493375149972968, 0.031953881320972766, -0.7068380848285859, 0.70522324783046]
+
+# Current live tool0 -> gripper_tcp TF observed on 2026-10-20.
+# Verify the physical fingertip center after changing the gripper opening.
+gripper_tcp:
+  parent: tool0
+  child: gripper_tcp
+  translation_m: [0.0, 0.0, 0.23]
+  rotation_xyzw: [0.0, 0.0, -0.7071067811865476, 0.7071067811865476]

@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "image": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/attempt_01_perception_rgb.png",
+  "mask_path": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/attempt_01_黑色方块_sam2_mask.npy",
+  "mask_png": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/attempt_01_黑色方块_sam2_mask.png",
+  "bbox": [
+    305,
+    217,
+    327,
+    244
+  ],
+  "point": [
+    316,
+    231
+  ],
+  "score": 0.9638948440551758,
+  "mask_pixels": 414,
+  "device": "cpu",
+  "checkpoint": "/home/user/Desktop/Grounded-SAM-2/checkpoints/sam2.1_hiera_large.pt",
+  "config": "sam2.1/sam2.1_hiera_l"
+}

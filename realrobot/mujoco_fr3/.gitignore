@@ -1,0 +1,7 @@
+captures
+ur5e_robotiq_assets
+official_assets
+*.obj
+.env
+.env.*
+api.key

@@ -1,0 +1,142 @@
+{
+  "targets": [
+    {
+      "label": "黄色方块",
+      "pixel": [
+        430,
+        249
+      ],
+      "depth_m": 1.0700067281723022,
+      "world_point": [
+        0.3523094809475884,
+        0.28049491011849437,
+        0.8515744513065707
+      ],
+      "score": null,
+      "bbox_2d": [
+        419,
+        240,
+        441,
+        258
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "蓝色方块",
+      "pixel": [
+        444,
+        259
+      ],
+      "depth_m": 1.0221552848815918,
+      "world_point": [
+        0.38177040334926793,
+        0.294336110421171,
+        0.8705780851727317
+      ],
+      "score": null,
+      "bbox_2d": [
+        431,
+        249,
+        456,
+        269
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "绿色方块",
+      "pixel": [
+        443,
+        300
+      ],
+      "depth_m": 1.0164992213249207,
+      "world_point": [
+        0.46068755763284247,
+        0.29319833022098135,
+        0.807652051601
+      ],
+      "score": null,
+      "bbox_2d": [
+        432,
+        288,
+        454,
+        312
+      ],
+      "inside_container": true,
+      "container_label": "二维码",
+      "container_radius_m": null
+    },
+    {
+      "label": "红色方块",
+      "pixel": [
+        410,
+        311
+      ],
+      "depth_m": 1.027802586555481,
+      "world_point": [
+        0.47392366634941796,
+        0.21762651428050897,
+        0.7780174207425525
+      ],
+      "score": null,
+      "bbox_2d": [
+        399,
+        301,
+        422,
+        321
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "黑色方块",
+      "pixel": [
+        318,
+        231
+      ],
+      "depth_m": 1.1900159120559692,
+      "world_point": [
+        0.20974055623197319,
+        -0.003298074942100389,
+        0.800825943483563
+      ],
+      "score": null,
+      "bbox_2d": [
+        310,
+        218,
+        327,
+        244
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "二维码",
+      "pixel": [
+        432,
+        280
+      ],
+      "depth_m": 1.1204098463058472,
+      "world_point": [
+        0.361248970213921,
+        0.2880162301154379,
+        0.756980997979398
+      ],
+      "score": null,
+      "bbox_2d": [
+        418,
+        267,
+        454,
+        294
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": 0.046578998935810266
+    }
+  ]
+}

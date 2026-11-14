@@ -1,0 +1,73 @@
+{
+  "mode": "topk",
+  "task": "按照红黄蓝绿的顺序将方块堆叠到二维码上。",
+  "feedback": "目标放置区域仅堆叠了蓝色和绿色方块，缺失任务要求的红色和黄色方块。",
+  "skill_top_k": 4,
+  "recovery_top_k": 2,
+  "catalog_sizes": {
+    "skills": 6,
+    "recoveries": 4
+  },
+  "catalog_text_chars": {
+    "skills": 5952,
+    "recoveries": 3227
+  },
+  "selected_skills": [
+    {
+      "rank": 1,
+      "id": "atomic_place",
+      "score": 0.03702437
+    },
+    {
+      "rank": 2,
+      "id": "atomic_press",
+      "score": 0.03359846
+    },
+    {
+      "rank": 3,
+      "id": "atomic_push",
+      "score": 0.01698705
+    },
+    {
+      "rank": 4,
+      "id": "atomic_pick",
+      "score": 0.01628391
+    }
+  ],
+  "selected_recoveries": [
+    {
+      "rank": 1,
+      "id": "recover_unsatisfied_precondition",
+      "score": 0.04464341
+    },
+    {
+      "rank": 2,
+      "id": "recover_no_expected_state_change",
+      "score": 0.03668829
+    }
+  ],
+  "context_chars": {
+    "skills": 3068,
+    "recoveries": 1012,
+    "total": 4080
+  },
+  "generation": {
+    "model": "qwen3.8-flash",
+    "usage": {
+      "completion_tokens": 3382,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3079,
+        "text_tokens": 3382
+      },
+      "prompt_tokens": 3795,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 3795
+      },
+      "total_tokens": 7177
+    },
+    "latency_seconds": 59.91250533499988,
+    "prompt_chars": 7949,
+    "response_chars": 571
+  }
+}

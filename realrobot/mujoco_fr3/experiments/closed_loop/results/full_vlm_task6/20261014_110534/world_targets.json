@@ -1,0 +1,96 @@
+{
+  "targets": [
+    {
+      "label": "盘子",
+      "pixel": [
+        279,
+        282
+      ],
+      "depth_m": 1.0920634269714355,
+      "world_point": [
+        0.3790660970382409,
+        -0.10538236892738449,
+        0.7760866095325496
+      ],
+      "score": null,
+      "bbox_2d": [
+        240,
+        244,
+        317,
+        311
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": 0.0971067280405653
+    },
+    {
+      "label": "柠檬",
+      "pixel": [
+        277,
+        254
+      ],
+      "depth_m": 1.115034580230713,
+      "world_point": [
+        0.3121921943519257,
+        -0.11215364460927855,
+        0.8068539736419486
+      ],
+      "score": null,
+      "bbox_2d": [
+        268,
+        245,
+        285,
+        263
+      ],
+      "inside_container": true,
+      "container_label": "盘子",
+      "container_radius_m": null
+    },
+    {
+      "label": "方块",
+      "pixel": [
+        278,
+        272
+      ],
+      "depth_m": 1.071367621421814,
+      "world_point": [
+        0.37086154104296626,
+        -0.10469180366660641,
+        0.8118400529413166
+      ],
+      "score": null,
+      "bbox_2d": [
+        272,
+        263,
+        285,
+        281
+      ],
+      "inside_container": true,
+      "container_label": "盘子",
+      "container_radius_m": null
+    },
+    {
+      "label": "苹果",
+      "pixel": [
+        362,
+        296
+      ],
+      "depth_m": 1.0269536972045898,
+      "world_point": [
+        0.44477950319270265,
+        0.09711047775150382,
+        0.8054528159048464
+      ],
+      "score": null,
+      "bbox_2d": [
+        350,
+        285,
+        374,
+        307
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    }
+  ]
+}

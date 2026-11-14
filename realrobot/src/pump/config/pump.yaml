@@ -1,0 +1,25 @@
+lfp101st_pump:
+  ros__parameters:
+    port: /dev/serial/by-id/usb-FTDI_FT231X_USB_UART_DU0DH3B7-if00-port0
+    baudrate: 9600
+    slave: 1
+    serial_timeout_s: 0.6
+
+    # Must be measured with the actual tube, suction height and water path.
+    # Keep at 0.0 until calibration is complete; goals are rejected at 0.0.
+    ml_per_revolution: 0.0
+    direction: 1
+
+    max_volume_ml: 1000.0
+    max_motor_rpm: 60.0
+    start_speed_rpm: 1
+    accel_ms: 500
+    decel_ms: 500
+    startup_timeout_s: 3.0
+    max_duration_s: 600.0
+    poll_interval_s: 0.1
+
+    # Deliberately false: set true only after read-only diagnosis, dry motion,
+    # direction verification and water calibration have all passed.
+    hardware_enabled: false
+    verbose_modbus: false

@@ -1,0 +1,50 @@
+{
+  "image_path": "experiments/closed_loop/results/full_vlm_single/20261014_104853/perception_rgb.png",
+  "camera": "d435i_global_depth",
+  "raw_detection_count": 3,
+  "deduplicated_count": 3,
+  "targets": [
+    {
+      "label": "盘子",
+      "point_2d": [
+        279,
+        281
+      ],
+      "bbox_2d": [
+        238,
+        248,
+        320,
+        313
+      ],
+      "score": null
+    },
+    {
+      "label": "柠檬",
+      "point_2d": [
+        279,
+        255
+      ],
+      "bbox_2d": [
+        268,
+        245,
+        289,
+        266
+      ],
+      "score": null
+    },
+    {
+      "label": "苹果",
+      "point_2d": [
+        360,
+        295
+      ],
+      "bbox_2d": [
+        348,
+        283,
+        372,
+        307
+      ],
+      "score": null
+    }
+  ]
+}

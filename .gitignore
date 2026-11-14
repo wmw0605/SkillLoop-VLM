@@ -1,0 +1,14 @@
+**/build/
+**/install/
+**/log/
+**/artifacts/
+**/.venv/
+**/.pytest_cache/
+**/.local_cuda/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/api.key
+**/.vscode/
+**/models/
+**/third_party/

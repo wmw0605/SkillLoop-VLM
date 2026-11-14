@@ -1,0 +1,96 @@
+{
+  "targets": [
+    {
+      "label": "绿色方块",
+      "pixel": [
+        316,
+        214
+      ],
+      "depth_m": 1.1453856229782104,
+      "world_point": [
+        0.2201953616754901,
+        -0.008607321563549748,
+        0.8506190416996
+      ],
+      "score": null,
+      "bbox_2d": [
+        307,
+        206,
+        326,
+        223
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "红色方块",
+      "pixel": [
+        246,
+        240
+      ],
+      "depth_m": 1.1602894067764282,
+      "world_point": [
+        0.2524070879605615,
+        -0.1991014008339529,
+        0.8008021875873528
+      ],
+      "score": null,
+      "bbox_2d": [
+        237,
+        229,
+        256,
+        252
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "黄色方块",
+      "pixel": [
+        242,
+        270
+      ],
+      "depth_m": 1.0948927998542786,
+      "world_point": [
+        0.3505689013241094,
+        -0.20262406964954202,
+        0.8007510057193458
+      ],
+      "score": null,
+      "bbox_2d": [
+        230,
+        256,
+        254,
+        283
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "蓝色方块",
+      "pixel": [
+        238,
+        302
+      ],
+      "depth_m": 1.025695562362671,
+      "world_point": [
+        0.45265274676135897,
+        -0.19895189798648216,
+        0.8006976217692952
+      ],
+      "score": null,
+      "bbox_2d": [
+        226,
+        288,
+        250,
+        316
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    }
+  ]
+}

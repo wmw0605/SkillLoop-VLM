@@ -1,0 +1,62 @@
+{
+  "mode": "topk",
+  "task": "将绿色方块放到黄色方块上。",
+  "feedback": "",
+  "skill_top_k": 4,
+  "recovery_top_k": 2,
+  "catalog_sizes": {
+    "skills": 6,
+    "recoveries": 4
+  },
+  "catalog_text_chars": {
+    "skills": 5952,
+    "recoveries": 3227
+  },
+  "selected_skills": [
+    {
+      "rank": 1,
+      "id": "atomic_place",
+      "score": 1.08531345
+    },
+    {
+      "rank": 2,
+      "id": "atomic_push",
+      "score": 0.04968627
+    },
+    {
+      "rank": 3,
+      "id": "atomic_pick",
+      "score": 0.04059007
+    },
+    {
+      "rank": 4,
+      "id": "atomic_pull",
+      "score": 0.03834155
+    }
+  ],
+  "selected_recoveries": [],
+  "context_chars": {
+    "skills": 3006,
+    "recoveries": 0,
+    "total": 3006
+  },
+  "generation": {
+    "model": "qwen3.8-flash",
+    "usage": {
+      "completion_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 403,
+        "text_tokens": 483
+      },
+      "prompt_tokens": 2548,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 2548
+      },
+      "total_tokens": 3031
+    },
+    "latency_seconds": 16.62833327401313,
+    "prompt_chars": 5301,
+    "response_chars": 134
+  }
+}

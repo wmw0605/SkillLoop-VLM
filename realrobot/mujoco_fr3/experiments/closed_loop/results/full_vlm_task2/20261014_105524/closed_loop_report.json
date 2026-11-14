@@ -1,0 +1,200 @@
+{
+  "attempts": [
+    {
+      "attempt": 0,
+      "success": false,
+      "physical_result": {
+        "task_id": 2,
+        "success": false,
+        "checks": {
+          "correct_support": true,
+          "stack_xy": false,
+          "stack_height": true,
+          "support_on_table": true
+        },
+        "positions": {
+          "red_cube": [
+            0.23999999999259464,
+            -0.1999999999986858,
+            0.7748963746502686
+          ],
+          "yellow_cube": [
+            0.33999999999047437,
+            -0.19999999999926074,
+            0.7748963746502686
+          ],
+          "blue_cube": [
+            0.4400000000063766,
+            -0.19999999999596743,
+            0.7748963746502686
+          ],
+          "green_cube": [
+            0.2056666799483148,
+            -0.007409677478001225,
+            0.8250870402947418
+          ],
+          "black_cube": [
+            0.21243845423714364,
+            -0.009679133791229136,
+            0.7748019444607064
+          ],
+          "qr_target": [
+            0.36,
+            0.3,
+            0.754
+          ]
+        },
+        "cleared_at": null,
+        "apple_entered_at": null,
+        "sim_time": 14.848000000001628
+      },
+      "detections_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/detections.json",
+      "targets_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/world_targets.json",
+      "raw_plan_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/plan_raw.json",
+      "plan_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/plan.json",
+      "plan_provenance_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/plan_provenance.json",
+      "vlm_eval_image": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/vlm_eval.png",
+      "vlm_eval_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/vlm_eval.json",
+      "vlm_feedback": "绿色方块仍然独立放置在桌面上，未被放置在任意其他方块之上。",
+      "observation": {
+        "sensor_noise": {
+          "level": "none",
+          "rgb_sigma": 0.0,
+          "rgb_brightness": 0.0,
+          "depth_sigma": 0.0,
+          "depth_dropout": 0.0,
+          "depth_dropout_pixels": 0
+        },
+        "rgb_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/perception_rgb.png",
+        "depth_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/perception_depth.npy",
+        "camera": "d435i_global_depth",
+        "camera_pose_world": {
+          "position": [
+            1.0460256496796525,
+            -0.007499999999949399,
+            1.6479253467846673
+          ],
+          "rotation_matrix": [
+            [
+              0.008296402995502161,
+              -0.7322554845409233,
+              0.6809794967963971
+            ],
+            [
+              0.9999655842564465,
+              0.006075300158586261,
+              -0.005649869967256083
+            ],
+            [
+              -6.574414845861298e-09,
+              0.6810029339787906,
+              0.7322806865623859
+            ]
+          ],
+          "sim_time": 1.8000000000000014
+        },
+        "raw_detections_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/detections_raw.json"
+      },
+      "global_capture_dir": "/home/user/mujoco_fr3/captures/global_sequence/cycle_010",
+      "global_capture_frames": 65
+    },
+    {
+      "attempt": 1,
+      "success": false,
+      "physical_result": {
+        "task_id": 2,
+        "success": false,
+        "checks": {
+          "correct_support": true,
+          "stack_xy": false,
+          "stack_height": true,
+          "support_on_table": true
+        },
+        "positions": {
+          "red_cube": [
+            0.23999999999259464,
+            -0.1999999999986858,
+            0.7748963746502686
+          ],
+          "yellow_cube": [
+            0.33999999999047437,
+            -0.19999999999926074,
+            0.7748963746502686
+          ],
+          "blue_cube": [
+            0.44649799455523886,
+            -0.20745330168412712,
+            0.7752303434187675
+          ],
+          "green_cube": [
+            0.4451994972344837,
+            -0.2002861628423256,
+            0.8254676766243462
+          ],
+          "black_cube": [
+            0.21238359319443254,
+            -0.010336056680940937,
+            0.7748963746502697
+          ],
+          "qr_target": [
+            0.36,
+            0.3,
+            0.754
+          ]
+        },
+        "cleared_at": null,
+        "apple_entered_at": null,
+        "sim_time": 30.195999999994143
+      },
+      "detections_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_detections.json",
+      "targets_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_world_targets.json",
+      "raw_plan_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_plan_raw.json",
+      "plan_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_plan.json",
+      "plan_provenance_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_plan_provenance.json",
+      "vlm_eval_image": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_vlm_eval.png",
+      "vlm_eval_json": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_vlm_eval.json",
+      "vlm_feedback": "任务要求将绿色方块放到距离其最远的方块上，图中绿色方块位于黄色方块上，而距离其最远的黑色方块上并没有放置任何物体，目标区域未被正确放置。",
+      "observation": {
+        "sensor_noise": {
+          "level": "none",
+          "rgb_sigma": 0.0,
+          "rgb_brightness": 0.0,
+          "depth_sigma": 0.0,
+          "depth_dropout": 0.0,
+          "depth_dropout_pixels": 0
+        },
+        "rgb_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_perception_rgb.png",
+        "depth_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_perception_depth.npy",
+        "camera": "d435i_global_depth",
+        "camera_pose_world": {
+          "position": [
+            1.0460256496796525,
+            -0.007499999999949399,
+            1.6479253467846673
+          ],
+          "rotation_matrix": [
+            [
+              0.008296402995502161,
+              -0.7322554845409233,
+              0.6809794967963971
+            ],
+            [
+              0.9999655842564465,
+              0.006075300158586261,
+              -0.005649869967256083
+            ],
+            [
+              -6.574414845861298e-09,
+              0.6810029339787906,
+              0.7322806865623859
+            ]
+          ],
+          "sim_time": 17.148000000001375
+        },
+        "raw_detections_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/attempt_01_detections_raw.json"
+      },
+      "global_capture_dir": "/home/user/mujoco_fr3/captures/global_sequence/cycle_010",
+      "global_capture_frames": 65
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "static_all": {
+    "jobs": 60,
+    "api_success_rate": 1.0,
+    "exact_sequence_rate": 0.9666666666666667,
+    "mean_sequence_f1": 0.9888888888888889,
+    "valid_plan_rate": 1.0,
+    "retrieval_complete_rate": 1.0,
+    "mean_latency_seconds": 23.63732448348528,
+    "median_latency_seconds": 15.89854163400014,
+    "mean_context_chars": 6630.0,
+    "prompt_tokens": 235821,
+    "completion_tokens": 76997,
+    "total_tokens": 312818,
+    "by_category": {
+      "compound": {
+        "jobs": 12,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      },
+      "double": {
+        "jobs": 18,
+        "exact_sequence_rate": 0.9444444444444444,
+        "mean_sequence_f1": 0.9814814814814815,
+        "valid_plan_rate": 1.0
+      },
+      "paraphrase": {
+        "jobs": 12,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      },
+      "single": {
+        "jobs": 18,
+        "exact_sequence_rate": 0.9444444444444444,
+        "mean_sequence_f1": 0.9814814814814815,
+        "valid_plan_rate": 1.0
+      }
+    }
+  },
+  "topk_k4": {
+    "jobs": 60,
+    "api_success_rate": 1.0,
+    "exact_sequence_rate": 1.0,
+    "mean_sequence_f1": 1.0,
+    "valid_plan_rate": 1.0,
+    "retrieval_complete_rate": 1.0,
+    "mean_latency_seconds": 18.242499567850366,
+    "median_latency_seconds": 12.921773778507486,
+    "mean_context_chars": 3114.233333333333,
+    "prompt_tokens": 137144,
+    "completion_tokens": 61180,
+    "total_tokens": 198324,
+    "by_category": {
+      "compound": {
+        "jobs": 12,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      },
+      "double": {
+        "jobs": 18,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      },
+      "paraphrase": {
+        "jobs": 12,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      },
+      "single": {
+        "jobs": 18,
+        "exact_sequence_rate": 1.0,
+        "mean_sequence_f1": 1.0,
+        "valid_plan_rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "image_path": "experiments/closed_loop/results/full_vlm_task2/20261014_105524/perception_rgb.png",
+  "camera": "d435i_global_depth",
+  "raw_detection_count": 2,
+  "deduplicated_count": 2,
+  "targets": [
+    {
+      "label": "绿色方块",
+      "point_2d": [
+        318,
+        271
+      ],
+      "bbox_2d": [
+        306,
+        256,
+        330,
+        285
+      ],
+      "score": null
+    },
+    {
+      "label": "黑色方块",
+      "point_2d": [
+        318,
+        230
+      ],
+      "bbox_2d": [
+        309,
+        217,
+        327,
+        243
+      ],
+      "score": null
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "seed": 0,
+  "benchmark_task": {
+    "task_id": 6,
+    "seed": 0,
+    "initial_plate_item": "plate_item",
+    "initial_positions": {
+      "apple": [
+        0.43,
+        0.1,
+        0.7799509369558185
+      ],
+      "plate": [
+        0.36,
+        -0.1,
+        0.762
+      ],
+      "plate_item": [
+        0.36,
+        -0.1,
+        0.791
+      ],
+      "task_occluder": [
+        1.4,
+        0.0,
+        0.8
+      ]
+    }
+  },
+  "xml": "ur5e_robotiq_table_grasp_robust.xml",
+  "robust_xml": "/home/user/mujoco_fr3/fr3_table_grasp_robust.xml",
+  "randomize_scene": false,
+  "disturbance_level": "none",
+  "robot_name": "ur5e_menagerie_robotiq2f85",
+  "home_joints": [
+    -0.314,
+    -2.01,
+    1.57,
+    -1.45,
+    -1.63,
+    0.314
+  ],
+  "scene_randomization": null,
+  "planning": {
+    "source": "external_llm_planner",
+    "review_passes": 2,
+    "retrieval_mode": "topk",
+    "skill_top_k": 4,
+    "recovery_top_k": 2,
+    "validation_only": true,
+    "code_generated_steps": 0,
+    "code_reordered_steps": false,
+    "code_generated_destinations": 0
+  },
+  "perception": {
+    "camera": "d435i_global_depth",
+    "sam2_refine_perception": true,
+    "deduplicate_detections": true,
+    "annotate_container_relations": true,
+    "simulator_truth_target_override": false
+  },
+  "grasp_execution": {
+    "backend": "point",
+    "mask_mode": "sam2",
+    "transport_height": 1.08,
+    "transport_lift_distance": 0.2,
+    "place_approach_height": 0.16,
+    "sam2_repo": "/home/user/Desktop/Grounded-SAM-2",
+    "sam2_checkpoint": "/home/user/Desktop/Grounded-SAM-2/checkpoints/sam2.1_hiera_large.pt",
+    "sam2_config": "sam2.1/sam2.1_hiera_l",
+    "sam2_device": "cpu",
+    "graspnet_checkpoint_path": "/home/user/mujoco_fr3/franka-graspnet/checkpoints/graspnet/checkpoint-rs.tar",
+    "graspnet_num_view": 300,
+    "graspnet_num_point": 20000,
+    "graspnet_output_top_k": 8,
+    "graspnet_rotation_score_weight": 0.2,
+    "graspnet_bad_pregrasp_penalty": 0.75,
+    "graspnet_fallback_to_point": false
+  },
+  "vlm_evaluation": {
+    "enabled": true,
+    "image_only": true,
+    "camera": "d435i_global_rgb",
+    "max_replans": 1,
+    "allowed_tokens": [
+      "image_path",
+      "task",
+      "output_json",
+      "attempt"
+    ],
+    "forbidden_inputs": [
+      "world_targets",
+      "xml_body_poses",
+      "plan_json"
+    ]
+  },
+  "global_capture": {
+    "enabled": true,
+    "fps": 5.0,
+    "camera": "d435i_global_rgb",
+    "root_dir": "/home/user/mujoco_fr3/captures/global_sequence",
+    "width": 320,
+    "height": 240
+  },
+  "execution_disturbance": {
+    "execution_xy_sigma": 0.0,
+    "impulse_force": 0.0,
+    "impulse_duration": 0.0
+  }
+}

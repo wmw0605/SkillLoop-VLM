@@ -1,0 +1,78 @@
+{
+  "image_path": "/home/user/mujoco_fr3/experiments/closed_loop/results/full_vlm_task4/20261014_105919/perception_rgb.png",
+  "coordinate_space": "normalized_0_1000_converted_once_to_pixels",
+  "image_size": [
+    640,
+    480
+  ],
+  "provider": "dashscope_openai_compatible",
+  "model": "qwen3.8-flash",
+  "targets": [
+    {
+      "label": "红色方块",
+      "bbox_2d": [
+        233,
+        229,
+        256,
+        253
+      ],
+      "point_2d": [
+        244,
+        241
+      ]
+    },
+    {
+      "label": "黄色方块",
+      "bbox_2d": [
+        227,
+        254,
+        253,
+        282
+      ],
+      "point_2d": [
+        240,
+        268
+      ]
+    },
+    {
+      "label": "蓝色方块",
+      "bbox_2d": [
+        223,
+        288,
+        248,
+        318
+      ],
+      "point_2d": [
+        235,
+        303
+      ]
+    },
+    {
+      "label": "绿色方块",
+      "bbox_2d": [
+        305,
+        258,
+        328,
+        286
+      ],
+      "point_2d": [
+        317,
+        272
+      ]
+    },
+    {
+      "label": "二维码",
+      "bbox_2d": [
+        415,
+        266,
+        452,
+        293
+      ],
+      "point_2d": [
+        433,
+        280
+      ]
+    }
+  ],
+  "raw_text": "{\"targets\": [{\"label\": \"红色方块\", \"bbox_2d\": [364, 478, 400, 528], \"point_2d\": [382, 503]}, {\"label\": \"黄色方块\", \"bbox_2d\": [356, 530, 396, 588], \"point_2d\": [376, 559]}, {\"label\": \"蓝色方块\", \"bbox_2d\": [349, 602, 388, 663], \"point_2d\": [368, 632]}, {\"label\": \"绿色方块\", \"bbox_2d\": [478, 538, 514, 598], \"point_2d\": [496, 568]}, {\"label\": \"二维码\", \"bbox_2d\": [649, 556, 708, 612], \"point_2d\": [678, 584]}]}"
+}

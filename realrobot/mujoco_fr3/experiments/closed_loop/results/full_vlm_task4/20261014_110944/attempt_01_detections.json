@@ -1,0 +1,92 @@
+{
+  "image_path": "experiments/closed_loop/results/full_vlm_task4/20261014_110944/attempt_01_perception_rgb.png",
+  "camera": "d435i_global_depth",
+  "raw_detection_count": 6,
+  "deduplicated_count": 6,
+  "targets": [
+    {
+      "label": "黄色方块",
+      "point_2d": [
+        428,
+        249
+      ],
+      "bbox_2d": [
+        415,
+        240,
+        441,
+        258
+      ],
+      "score": null
+    },
+    {
+      "label": "蓝色方块",
+      "point_2d": [
+        443,
+        259
+      ],
+      "bbox_2d": [
+        431,
+        249,
+        456,
+        269
+      ],
+      "score": null
+    },
+    {
+      "label": "绿色方块",
+      "point_2d": [
+        441,
+        300
+      ],
+      "bbox_2d": [
+        428,
+        288,
+        454,
+        312
+      ],
+      "score": null
+    },
+    {
+      "label": "红色方块",
+      "point_2d": [
+        410,
+        311
+      ],
+      "bbox_2d": [
+        399,
+        301,
+        422,
+        321
+      ],
+      "score": null
+    },
+    {
+      "label": "黑色方块",
+      "point_2d": [
+        316,
+        231
+      ],
+      "bbox_2d": [
+        305,
+        217,
+        327,
+        244
+      ],
+      "score": null
+    },
+    {
+      "label": "二维码",
+      "point_2d": [
+        435,
+        282
+      ],
+      "bbox_2d": [
+        416,
+        267,
+        454,
+        296
+      ],
+      "score": null
+    }
+  ]
+}

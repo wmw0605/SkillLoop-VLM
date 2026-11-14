@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lfp101st_pump</name>
+  <version>0.1.0</version>
+  <description>Safe ROS 2 water dosing node for an LFP101ST pump with IRS42 RS-485 drive.</description>
+  <maintainer email="rvl@todo.todo">rvl</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>action_msgs</depend>
+  <depend>pump_interfaces</depend>
+  <depend>std_srvs</depend>
+  <exec_depend>python3-serial</exec_depend>
+
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

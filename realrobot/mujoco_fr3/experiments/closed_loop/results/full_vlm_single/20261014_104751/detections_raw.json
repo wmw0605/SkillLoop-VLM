@@ -1,0 +1,39 @@
+{
+  "image_path": "/home/user/mujoco_fr3/experiments/closed_loop/results/full_vlm_single/20261014_104751/perception_rgb.png",
+  "coordinate_space": "normalized_0_1000_converted_once_to_pixels",
+  "image_size": [
+    320,
+    240
+  ],
+  "provider": "dashscope_openai_compatible",
+  "model": "qwen3.8-flash",
+  "targets": [
+    {
+      "label": "盘子",
+      "bbox_2d": [
+        112,
+        125,
+        157,
+        157
+      ],
+      "point_2d": [
+        134,
+        141
+      ]
+    },
+    {
+      "label": "苹果",
+      "bbox_2d": [
+        167,
+        141,
+        180,
+        155
+      ],
+      "point_2d": [
+        174,
+        148
+      ]
+    }
+  ],
+  "raw_text": "{\"targets\": [{\"label\": \"盘子\", \"bbox_2d\": [351, 524, 492, 657], \"point_2d\": [421, 590]}, {\"label\": \"苹果\", \"bbox_2d\": [522, 592, 565, 649], \"point_2d\": [544, 620]}]}"
+}

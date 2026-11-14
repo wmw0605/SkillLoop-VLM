@@ -1,0 +1,15 @@
+# Requested water volume and motor speed. Volume accuracy depends on the
+# configured ml_per_revolution calibration.
+float64 volume_ml
+float64 motor_rpm
+---
+bool success
+float64 estimated_volume_ml
+int64 commanded_pulses
+int64 measured_pulse_delta
+string message
+---
+float64 progress
+float64 elapsed_s
+int32 actual_motor_rpm
+int64 measured_pulse_delta

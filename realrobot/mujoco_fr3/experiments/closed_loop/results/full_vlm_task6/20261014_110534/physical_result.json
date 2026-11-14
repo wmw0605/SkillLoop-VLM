@@ -1,0 +1,29 @@
+{
+  "task_id": 6,
+  "success": true,
+  "checks": {
+    "apple_in_plate": true,
+    "plate_item_removed": true,
+    "clear_before_apple": true
+  },
+  "positions": {
+    "apple": [
+      0.3748306951289625,
+      -0.1057469018948304,
+      0.7994903077262914
+    ],
+    "plate": [
+      0.36,
+      -0.1,
+      0.762
+    ],
+    "plate_item": [
+      0.27830898559703343,
+      0.08250279803459443,
+      0.7698922445797831
+    ]
+  },
+  "cleared_at": 19.616000000000007,
+  "apple_entered_at": 36.15599999999822,
+  "sim_time": 40.944000000004074
+}

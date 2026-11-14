@@ -1,0 +1,50 @@
+{
+  "targets": [
+    {
+      "label": "绿色方块",
+      "pixel": [
+        320,
+        272
+      ],
+      "depth_m": 1.0890599489212036,
+      "world_point": [
+        0.3606361463814025,
+        -0.0029285704923333166,
+        0.8007459808944577
+      ],
+      "score": null,
+      "bbox_2d": [
+        308,
+        258,
+        332,
+        286
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    },
+    {
+      "label": "黄色方块",
+      "pixel": [
+        241,
+        269
+      ],
+      "depth_m": 1.0934771299362183,
+      "world_point": [
+        0.3522194391582451,
+        -0.20340313254308115,
+        0.8007509593255386
+      ],
+      "score": null,
+      "bbox_2d": [
+        230,
+        256,
+        252,
+        282
+      ],
+      "inside_container": false,
+      "container_label": null,
+      "container_radius_m": null
+    }
+  ]
+}

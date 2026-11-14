@@ -1,0 +1,3 @@
+config,jobs,api_success_rate,exact_sequence_rate,mean_sequence_f1,valid_plan_rate,retrieval_complete_rate,mean_latency_seconds,mean_context_chars,prompt_tokens,completion_tokens,total_tokens
+static_all,60,1.0,0.9666666666666667,0.9888888888888889,1.0,1.0,23.63732448348528,6630.0,235821,76997,312818
+topk_k4,60,1.0,1.0,1.0,1.0,1.0,18.242499567850366,3114.233333333333,137144,61180,198324

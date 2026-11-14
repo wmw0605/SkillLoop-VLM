@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-10-12T22:19:30.288298+08:00",
+  "suite": "main",
+  "model": "qwen3.8-flash",
+  "tasks": 4,
+  "repeats": 1,
+  "workers": 4,
+  "max_new_tokens": 900,
+  "dataset": "/home/user/mujoco_fr3/experiments/skill_retrieval/tasks.json",
+  "dataset_sha256": "5da6a8e0cc0953a656371dd42dc0b3a326e27f3cc00c55301cb9732ffb46374d",
+  "git_commit": "5fa55c4561ba467e1589387965b04f94922514b5",
+  "python": "3.12.2",
+  "retriever": "character_ngram_tfidf_with_exact_phrase_boost",
+  "configs": [
+    "topk_k4",
+    "static_all"
+  ]
+}
