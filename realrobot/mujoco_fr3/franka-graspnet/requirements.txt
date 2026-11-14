@@ -1,6 +1,0 @@
-tensorboard
-numpy
-scipy
-open3d
-Pillow
-tqdm

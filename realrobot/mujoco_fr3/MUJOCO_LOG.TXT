@@ -1,6 +1,0 @@
-Tue Jun  9 15:16:11 2026
-ERROR: could not initialize GLFW
-
-Tue Jun 16 15:30:38 2026
-WARNING: Nan, Inf or huge value in QACC at DOF 48. The simulation is unstable. Time = 15.4880.
-
