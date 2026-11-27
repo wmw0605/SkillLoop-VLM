@@ -1,6 +1,6 @@
 # 真机实验复现说明
 
-本目录保存 UR5、Robotiq 2F 夹爪及 Intel RealSense D435i 相关的 ROS 2 代码、标定配置、抓取程序和控制界面。**当前仓库尚不能独立复现完整的 SkillLoop-VLM 真机闭环实验**：部分自研程序仍引用未提交的 `mujoco_fr3/scripts` 模块，启动脚本也绑定原实验机的绝对路径。本说明区分已提供的组件、可执行的检查，以及需要补齐的依赖。
+本目录保存 UR5、Robotiq 2F 夹爪及 Intel RealSense D435i 相关的 ROS 2 代码、标定配置、抓取程序和控制界面。本说明基于仓库当前可见的代码整理。启动脚本使用原实验机的绝对路径；不同真机入口的依赖各不相同，迁移前请按实际使用的入口逐项核对。
 
 ## 已提供的内容
 
@@ -52,12 +52,12 @@ ros2 pkg prefix lab_control_gui
 | `run_ur5_graspnet_live_pick.sh` | GraspNet 实时抓取 |
 | `run_ur5_sam2_pick.sh` | SAM2 抓取 |
 
-这些脚本在执行前需要把 `/home/rvl/...` 路径替换为本机路径，并确保相关 ROS 节点、相机、夹爪与模型依赖已就绪。命令行客户端支持 `--once` 和 `--plan-only`，但其模块导入阶段依赖缺失的 `mujoco_fr3/scripts/dashscope_client.py`；`robot_skills.py` 还引用 `mujoco_fr3/scripts/vlm_perception_qwen3.py`。因此，在补齐这两项依赖或改为仓库内可用实现之前，不能把它作为完整复现入口。
+这些脚本在执行前需要把 `/home/rvl/...` 路径替换为本机路径，并确保相关 ROS 节点、相机、夹爪与模型依赖已就绪。命令行客户端支持 `--once` 和 `--plan-only`。**仅针对当前提交的 Qwen 客户端源码**：`qwen_robot_client.py` 第 18–19 行将 `mujoco_fr3/scripts` 加入导入路径并导入 `dashscope_client`；`robot_skills.py` 的 `locate_target` 函数构造了该目录下的 `vlm_perception_qwen3.py` 路径。这些引用不代表所有真机程序都依赖该目录；如果实际实验使用的是其他入口，应以该入口的依赖为准。
 
 ## 现场参数与限制
 
 - `config/waypoints.yaml` 中的航点来自原设备。文件已注明部分 TCP 定义尚未确认，不能直接移植到另一台机械臂执行贴近物体的运动。
 - 运动前需在现场确认 UR 型号与 IP、夹爪连接、相机内外参、手眼变换、活动 TCP、桌面位置、工作空间边界和急停状态。
-- 论文级真机复现还需要补充缺失的模型调用与感知模块、可移植的依赖清单、设备启动顺序，以及实验任务和指标的逐项记录。当前仓库可用于检查各组件实现，但不能据此声称已复现论文真机结果。
+- 论文级真机复现还需要明确实际使用的程序入口、可移植的依赖清单、设备启动顺序，以及实验任务和指标的逐项记录。
 
 仿真实验的完整运行步骤见 [仿真复现指南](../simulation/README.md)。
