@@ -1,63 +1,34 @@
-# 真机实验复现说明
+# 真机复现
 
-本目录保存 UR5、Robotiq 2F 夹爪及 Intel RealSense D435i 相关的 ROS 2 代码、标定配置、抓取程序和控制界面。本说明基于仓库当前可见的代码整理。启动脚本使用原实验机的绝对路径；不同真机入口的依赖各不相同，迁移前请按实际使用的入口逐项核对。
+本目录提供 SkillLoop-VLM 的真机实验代码，包含 UR5 控制、Robotiq 2F 夹爪、D435i 相机、视觉抓取与自然语言任务执行。
 
-## 已提供的内容
+## 环境
 
-| 路径 | 用途 |
-| --- | --- |
-| `src/lab_control_gui/` | 控制面板、自然语言客户端、技能执行、任务验证、SAM2 抓取及手眼标定 launch |
-| `src/Universal_Robots_ROS2_Driver/` | UR ROS 2 驱动 |
-| `src/robotiq_2f_gripper_ros2/` | Robotiq 夹爪接口 |
-| `src/aruco_ros/`、`src/easy_handeye2/` | ArUco 检测与手眼标定 |
-| `graspnet-baseline/` | GraspNet 基线及真机抓取脚本 |
-| `config/` | UR5 标定、抓取变换与实验航点 |
-| `run_*.sh` | 原实验机使用的启动入口 |
-
-## 硬件与软件前提
-
-- 原实验平台使用 UR5、Robotiq 2F 夹爪和 D435i；更换硬件需重新确认驱动、坐标系与抓取参数。
-- 启动脚本使用 Linux、ROS 2 Humble，以及原实验机上的 `/home/rvl/collect_datasets_ws`、`/home/rvl/wmw_ws` 和 Python 虚拟环境。
-- 使用视觉语言模型时需要可用的 DashScope 凭据及对应模型访问权限；不要将密钥写入仓库。
-- GraspNet、SAM2、RealSense 和 ROS 包还需要各自的运行依赖与模型资源。仓库没有提供一份覆盖全部真机组件的锁定环境文件。
-
-## 建议的核查顺序
-
-以下命令用于确认已安装的 ROS 环境与工作空间内容，**不驱动机械臂运动**。在自己的工作空间编译前，先检查各包的 `package.xml` 和本机所需的系统依赖。
+实验使用 Linux、ROS 2 Humble 和 Python 环境。先安装各 ROS 包及所用视觉模型的依赖，并将 `realrobot/src/` 放入 ROS 2 工作空间：
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd /path/to/SkillLoop-VLM/realrobot
-colcon list --base-paths src
-```
-
-将 `src/` 放入自己的 ROS 2 工作空间后，可以按本机依赖情况编译并检查包是否可见：
-
-```bash
-cd /path/to/your_ros2_workspace
-colcon build --symlink-install --packages-select lab_control_gui
+cd <ros2_workspace>
+colcon build --symlink-install
 source install/setup.bash
-ros2 pkg prefix lab_control_gui
 ```
 
-手眼标定入口位于 `src/lab_control_gui/launch/ur5_d435i_handeye.launch.py`。它默认使用 `base`、`tool0`、`camera_color_optical_frame` 和 ArUco 标记 ID `582`；这些默认值必须与现场配置核对。标定输出应在使用抓取程序前与 `config/ur5_calibration.yaml`、`config/ur5_grasp_tf.yaml` 一起核验。
+按实际设备配置 `config/` 中的标定、抓取变换与航点；使用模型服务时设置对应的 API Key。启动脚本中的工作空间和 Python 路径应改为本机路径。
 
-## 原实验机的程序入口
+## 运行入口
 
-| 脚本 | 启动对象 |
+| 脚本 | 功能 |
 | --- | --- |
-| `run_control_gui.sh` | ROS 2 控制面板 |
-| `run_qwen_robot_client.sh` | 命令行自然语言客户端 |
-| `run_qwen_robot_gui.sh` | Qt 自然语言界面 |
+| `run_control_gui.sh` | 机械臂控制界面 |
+| `run_qwen_robot_client.sh` | 自然语言命令行客户端 |
+| `run_qwen_robot_gui.sh` | 自然语言图形界面 |
 | `run_ur5_graspnet_live_pick.sh` | GraspNet 实时抓取 |
 | `run_ur5_sam2_pick.sh` | SAM2 抓取 |
 
-这些脚本在执行前需要把 `/home/rvl/...` 路径替换为本机路径，并确保相关 ROS 节点、相机、夹爪与模型依赖已就绪。命令行客户端支持 `--once` 和 `--plan-only`。**仅针对当前提交的 Qwen 客户端源码**：`qwen_robot_client.py` 第 18–19 行将 `mujoco_fr3/scripts` 加入导入路径并导入 `dashscope_client`；`robot_skills.py` 的 `locate_target` 函数构造了该目录下的 `vlm_perception_qwen3.py` 路径。这些引用不代表所有真机程序都依赖该目录；如果实际实验使用的是其他入口，应以该入口的依赖为准。
+在 `realrobot/` 目录中运行所需入口，例如：
 
-## 现场参数与限制
+```bash
+bash run_qwen_robot_gui.sh
+```
 
-- `config/waypoints.yaml` 中的航点来自原设备。文件已注明部分 TCP 定义尚未确认，不能直接移植到另一台机械臂执行贴近物体的运动。
-- 运动前需在现场确认 UR 型号与 IP、夹爪连接、相机内外参、手眼变换、活动 TCP、桌面位置、工作空间边界和急停状态。
-- 论文级真机复现还需要明确实际使用的程序入口、可移植的依赖清单、设备启动顺序，以及实验任务和指标的逐项记录。
-
-仿真实验的完整运行步骤见 [仿真复现指南](../simulation/README.md)。
+手眼标定入口为 `src/lab_control_gui/launch/ur5_d435i_handeye.launch.py`。仿真复现步骤见 [`simulation/README.md`](../simulation/README.md)。
